@@ -18,9 +18,14 @@ sys.path.insert(0, ROOT)
 
 from schnapsen.bots import HeuristicBot, NetBot, RandomBot  # noqa: E402
 from schnapsen.elo import expected, update  # noqa: E402
-from schnapsen.engine import (CLOSE, EXCHANGE, MELD, Bummerl, card_short, rank,  # noqa: E402
-                              suit, value)
+from schnapsen.engine import (CLOSE, EXCHANGE, MELD, RANK_NAMES, SUIT_NAMES,  # noqa: E402
+                              Bummerl, suit, value)
 from schnapsen.net import PolicyValueNet  # noqa: E402
+from schnapsen.search import SearchBot  # noqa: E402
+
+
+def card_short(c: int) -> str:
+    return f"{SUIT_NAMES[suit(c)]}-{RANK_NAMES[c % 5]}"
 
 MODELS = os.path.join(ROOT, "models")
 DATA = os.path.join(ROOT, "data")
@@ -63,8 +68,49 @@ def make_agent(name: str):
                 return RandomBot(int(time.time())), p
             if name == "Heuristic":
                 return HeuristicBot(), p
-            return NetBot(PolicyValueNet.load(os.path.join(MODELS, p["file"])), name), p
+            net = PolicyValueNet.load(os.path.join(MODELS, p["file"]))
+            if p.get("search"):
+                return SearchBot(net, name, worlds=p["search"], seed=int(time.time())), p
+            return NetBot(net, name), p
     raise ValueError(f"unknown opponent {name}")
+
+
+_ADVISOR = {}
+
+
+def advisor() -> SearchBot:
+    """Search AI built on the best-rated network; used for hints on the human's moves."""
+    if "bot" not in _ADVISOR:
+        nets = [p for p in opponents() if p.get("file") and p.get("elo") is not None]
+        if nets:
+            best = max(nets, key=lambda p: p["elo"])["file"]
+        else:
+            best = sorted(f for f in os.listdir(MODELS) if f.startswith("ckpt_"))[-1]
+        _ADVISOR["bot"] = SearchBot(PolicyValueNet.load(os.path.join(MODELS, best)), "advisor",
+                                    worlds=256, seed=7)
+    return _ADVISOR["bot"]
+
+
+def action_label(a: int, trump: int) -> str:
+    if a < MELD:
+        return card_short(a)
+    if a < EXCHANGE:
+        c = a - MELD
+        return f"Meld {40 if suit(c) == trump else 20} + {card_short(c)}"
+    return "Exchange trump Unter" if a == EXCHANGE else "Close talon"
+
+
+def hint(g):
+    b: Bummerl = g["bummerl"]
+    d = b.deal
+    if d.done or d.to_move != HUMAN:
+        raise ValueError("not your turn")
+    res = advisor().analyze(d, HUMAN, b.remaining)
+    moves = [{"action": a, "label": action_label(a, d.trump), "policy": round(res["policy"][a], 4),
+              "value": round(res["values"][a], 3), "best_share": round(res["best_share"][a], 4)}
+             for a in d.legal_actions()]
+    moves.sort(key=lambda m: (-m["value"], -m["policy"]))
+    return {"moves": moves, "method": res["method"]}
 
 
 # ------------------------------------------------------------------- profile
@@ -101,7 +147,7 @@ def describe(ev, d):
         return f"{who} closed the talon (Zudrehen)."
     if t == "meld":
         kind = "Vierziger (40)" if ev["points"] == 40 else "Zwanziger (20)"
-        return f"{who} melded a {kind} in {['♥', '♦', '♠', '♣'][ev['suit']]}."
+        return f"{who} melded a {kind} in {SUIT_NAMES[ev['suit']]}."
     if t == "lead":
         return f"{who} led {card_short(ev['card'])}."
     if t == "follow":
@@ -146,7 +192,7 @@ def view(g):
         "trick": trick,
         "last_trick": last,
         "ai_cards": len(d.hands[AI]),
-        "ai_known": sorted(d.known[AI]),
+        "ai_known": [{"card": c, "why": d.known_why[AI].get(c, "seen")} for c in sorted(d.known[AI])],
         "score": {"you": d.score(HUMAN), "ai": d.score(AI)},
         "pending_marriage": {"you": d.marriage_points[HUMAN] if d.tricks[HUMAN] == 0 else 0,
                              "ai": d.marriage_points[AI] if d.tricks[AI] == 0 else 0},
@@ -257,6 +303,18 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+        elif self.path.startswith("/cards/") and self.path[7:-4].isdigit() and self.path.endswith(".png"):
+            path = os.path.join(STATIC, "cards", f"{int(self.path[7:-4])}.png")
+            if not os.path.exists(path):
+                return self._json({"error": "not found"}, 404)
+            with open(path, "rb") as f:
+                body = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "max-age=86400")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
         elif self.path == "/api/opponents":
             self._json({"opponents": opponents(), "profile": load_profile()})
         elif self.path == "/api/stats":
@@ -279,6 +337,8 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 if self.path == "/api/new":
                     g = new_game(body["opponent"])
+                elif self.path == "/api/hint":
+                    return self._json(hint(GAMES[body["id"]]))
                 else:
                     g = GAMES[body["id"]]
                     if self.path == "/api/act":

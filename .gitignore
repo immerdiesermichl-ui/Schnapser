@@ -5,3 +5,4 @@ data/
 train.out
 .pytest_cache/
 .DS_Store
+eval.out

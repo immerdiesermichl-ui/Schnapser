@@ -90,6 +90,9 @@ class Deal:
         self.won_cards: list[list[int]] = [[], []]
         self.played: set[int] = set()  # cards gone in tricks
         self.known: list[set[int]] = [set(), set()]  # cards of player p known to the opponent
+        self.known_why: list[dict[int, str]] = [{}, {}]  # card -> "turn-up" / "marriage"
+        # cards player p provably does not hold (inferred from forced following)
+        self.forbidden: list[set[int]] = [set(), set()]
         self.marriages: list[list[int]] = [[], []]  # suits melded
         self.leader = forehand
         self.to_move = forehand
@@ -175,6 +178,7 @@ class Deal:
             self.hands[p].remove(jack)
             self.hands[p].append(old)
             self.known[p].add(old)
+            self.known_why[p][old] = "turn-up"
             self.trump_card = jack
             self.log.append({"type": "exchange", "player": p, "card": old})
             return
@@ -194,6 +198,7 @@ class Deal:
             self.marriage_points[p] += pts
             self.marriages[p].append(suit(c))
             self.known[p].add(partner)
+            self.known_why[p][partner] = "marriage"
             self.log.append({"type": "meld", "player": p, "suit": suit(c), "points": pts})
             if self.tricks[p] > 0 and self.score(p) >= 66:
                 self._go_out(p)
@@ -204,8 +209,11 @@ class Deal:
         assert c in self.hands[p], f"card {c} not in hand"
         if self.lead_card is not None:
             assert c in self.legal_actions(), "revoke"
+            if self.strict():
+                self._infer(p, self.lead_card, c)
         self.hands[p].remove(c)
         self.known[p].discard(c)
+        self.known_why[p].pop(c, None)
         if self.lead_card is None:
             self.lead_card = c
             self.to_move = 1 - p
@@ -213,6 +221,48 @@ class Deal:
             return
         self.log.append({"type": "follow", "player": p, "card": c})
         self._resolve_trick(self.lead_card, c)
+
+    def _infer(self, p: int, lead: int, c: int) -> None:
+        """Public deductions from a forced follow (no more draws happen in strict play)."""
+        ls = suit(lead)
+        f = self.forbidden[p]
+        if suit(c) == ls:
+            if value(c) < value(lead):  # could not head the trick
+                f.update(x for x in range(ls * 5, ls * 5 + 5) if value(x) > value(lead))
+        else:
+            f.update(range(ls * 5, ls * 5 + 5))  # void in the led suit
+            if suit(c) != self.trump:
+                f.update(range(self.trump * 5, self.trump * 5 + 5))  # and out of trumps
+
+    def clone(self) -> "Deal":
+        d = Deal.__new__(Deal)
+        d.forehand = self.forehand
+        d.hands = [list(self.hands[0]), list(self.hands[1])]
+        d.trump_card = self.trump_card
+        d.trump = self.trump
+        d.stock = list(self.stock)
+        d.trick_points = list(self.trick_points)
+        d.marriage_points = list(self.marriage_points)
+        d.tricks = list(self.tricks)
+        d.won_cards = [list(self.won_cards[0]), list(self.won_cards[1])]
+        d.played = set(self.played)
+        d.known = [set(self.known[0]), set(self.known[1])]
+        d.known_why = [dict(self.known_why[0]), dict(self.known_why[1])]
+        d.forbidden = [set(self.forbidden[0]), set(self.forbidden[1])]
+        d.marriages = [list(self.marriages[0]), list(self.marriages[1])]
+        d.leader = self.leader
+        d.to_move = self.to_move
+        d.lead_card = self.lead_card
+        d.closed_by = self.closed_by
+        d.close_opp_score = self.close_opp_score
+        d.close_opp_tricks = self.close_opp_tricks
+        d.done = self.done
+        d.winner = self.winner
+        d.game_points = self.game_points
+        d.end_reason = self.end_reason
+        d.log = []
+        d.last_trick = self.last_trick
+        return d
 
     def _resolve_trick(self, lead: int, follow: int) -> None:
         leader = self.leader
@@ -246,6 +296,7 @@ class Deal:
             self.trump_card = None
             self.hands[p].append(c)
             self.known[p].add(c)  # everybody saw the turn-up
+            self.known_why[p][c] = "turn-up"
 
     # ------------------------------------------------------------------ scoring
     def _go_out(self, w: int) -> None:

@@ -190,3 +190,34 @@ def test_bummerl_to_seven_and_alternating_forehand():
     assert 0 in b.remaining
     assert all(forehands[i] != forehands[i + 1] for i in range(len(forehands) - 1))
     assert b.bummerls in (1, 2)
+
+
+def test_inferences_never_contradict_real_hands():
+    rng = random.Random(11)
+    for i in range(2000):
+        d = Deal(random.Random(i), i % 2)
+        while not d.done:
+            acts = d.legal_actions()
+            if CLOSE in acts and rng.random() < 0.15:
+                d.step(CLOSE)
+                continue
+            d.step(rng.choice([a for a in acts if a != CLOSE]))
+            for p in (0, 1):
+                assert not (set(d.hands[p]) & d.forbidden[p])
+
+
+def test_sampled_worlds_are_consistent():
+    from schnapsen.search import sample_world
+    rng = random.Random(5)
+    for i in range(500):
+        d = Deal(random.Random(i), 0)
+        while not d.done:
+            p = d.to_move
+            w = sample_world(d, p, rng)
+            assert w.hands[p] == d.hands[p]
+            assert sorted(w.hands[1 - p] + w.stock) == sorted(d.hands[1 - p] + d.stock)
+            assert d.known[1 - p] <= set(w.hands[1 - p])
+            assert not (set(w.hands[1 - p]) & d.forbidden[1 - p])
+            if d.talon_size() == 0:
+                assert sorted(w.hands[1 - p]) == sorted(d.hands[1 - p])
+            d.step(rng.choice(d.legal_actions()))
