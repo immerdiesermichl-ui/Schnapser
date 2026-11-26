@@ -29,10 +29,14 @@ def main():
     args = ap.parse_args()
 
     old = {}
+    early_players, early_results = [], []  # rated by levels.py; carried over unchanged
     if os.path.exists(ELO_PATH) and not args.fresh:
         with open(ELO_PATH) as f:
             prev = json.load(f)
         old = {(r["a"], r["b"]): (r["wins_a"], r["wins_b"]) for r in prev["results"]}
+        early_players = [p for p in prev["players"] if p["name"].startswith("Early-")]
+        early_results = [(r["a"], r["b"], r["wins_a"], r["wins_b"]) for r in prev["results"]
+                         if r["a"].startswith("Early-") or r["b"].startswith("Early-")]
 
     ckpts = sorted(f for f in os.listdir(MODELS) if f.startswith("ckpt_") and f.endswith(".npz"))
     agents = {"Random": RandomBot(1), "Heuristic": HeuristicBot()}
@@ -65,8 +69,10 @@ def main():
             res.append((a, b, wa, wb))
         return res
 
-    results = run(pairings)
-    names = list(agents)
+    results = run(pairings) + early_results
+    for p in early_players:
+        meta[p["name"]] = {k: v for k, v in p.items() if k not in ("name", "elo")}
+    names = list(agents) + [p["name"] for p in early_players]
     ratings = fit(names, results, anchor="Random", anchor_elo=1000)
 
     if args.search_worlds > 0:
@@ -76,7 +82,7 @@ def main():
         agents[sname] = SearchBot(agents[best].net, sname, worlds=args.search_worlds, seed=3)
         meta[sname] = {"iteration": None, "file": meta[best]["file"], "search": args.search_worlds}
         results += run([(sname, best), (sname, top[1]), (sname, "Heuristic")])
-        names = list(agents)
+        names = list(agents) + [p["name"] for p in early_players]
         ratings = fit(names, results, anchor="Random", anchor_elo=1000)
 
     out = {

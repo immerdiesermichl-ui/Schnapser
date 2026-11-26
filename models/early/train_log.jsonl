@@ -1,0 +1,60 @@
+{"iter": 1, "opponent": "self", "samples": 27889, "win_rate": null, "sec": 0.49, "entropy": 1.5101, "value_loss": 0.4406, "clip_frac": 0.0941, "grad_norm": 0.3571}
+{"iter": 2, "opponent": "heuristic", "samples": 14447, "win_rate": 0.009765625, "sec": 0.32, "entropy": 1.5403, "value_loss": 0.1995, "clip_frac": 0.1261, "grad_norm": 1.5366}
+{"iter": 3, "opponent": "past", "samples": 14786, "win_rate": 0.671875, "sec": 0.37, "entropy": 1.4699, "value_loss": 0.3703, "clip_frac": 0.1, "grad_norm": 0.7629}
+{"iter": 4, "opponent": "self", "samples": 35812, "win_rate": null, "sec": 0.61, "entropy": 1.5343, "value_loss": 0.2847, "clip_frac": 0.0904, "grad_norm": 0.428}
+{"iter": 5, "opponent": "past", "samples": 14853, "win_rate": 0.779296875, "sec": 0.36, "entropy": 1.4654, "value_loss": 0.3108, "clip_frac": 0.0793, "grad_norm": 0.6706, "vs_heuristic": 0.0825}
+{"iter": 6, "opponent": "past", "samples": 14452, "win_rate": 0.806640625, "sec": 0.35, "entropy": 1.384, "value_loss": 0.2685, "clip_frac": 0.1034, "grad_norm": 1.5762}
+{"iter": 7, "opponent": "self", "samples": 35355, "win_rate": null, "sec": 0.57, "entropy": 1.4655, "value_loss": 0.2347, "clip_frac": 0.1039, "grad_norm": 0.597}
+{"iter": 8, "opponent": "self", "samples": 33195, "win_rate": null, "sec": 0.53, "entropy": 1.4419, "value_loss": 0.2074, "clip_frac": 0.1171, "grad_norm": 0.8456}
+{"iter": 9, "opponent": "heuristic", "samples": 16953, "win_rate": 0.033203125, "sec": 0.36, "entropy": 1.4339, "value_loss": 0.1626, "clip_frac": 0.0193, "grad_norm": 0.7516}
+{"iter": 10, "opponent": "self", "samples": 32359, "win_rate": null, "sec": 0.52, "entropy": 1.4073, "value_loss": 0.2509, "clip_frac": 0.1184, "grad_norm": 0.4557, "vs_heuristic": 0.1075}
+{"iter": 11, "opponent": "past", "samples": 13465, "win_rate": 0.875, "sec": 0.33, "entropy": 1.2946, "value_loss": 0.2671, "clip_frac": 0.0884, "grad_norm": 0.6712}
+{"iter": 12, "opponent": "past", "samples": 16264, "win_rate": 0.6953125, "sec": 0.37, "entropy": 1.2873, "value_loss": 0.2221, "clip_frac": 0.1608, "grad_norm": 0.5388}
+{"iter": 13, "opponent": "past", "samples": 12505, "win_rate": 0.89453125, "sec": 0.3, "entropy": 1.1624, "value_loss": 0.3033, "clip_frac": 0.0783, "grad_norm": 1.9083}
+{"iter": 14, "opponent": "past", "samples": 12538, "win_rate": 0.931640625, "sec": 0.3, "entropy": 1.1914, "value_loss": 0.2223, "clip_frac": 0.072, "grad_norm": 1.9208}
+{"iter": 15, "opponent": "heuristic", "samples": 18196, "win_rate": 0.08203125, "sec": 0.39, "entropy": 1.244, "value_loss": 0.16, "clip_frac": 0.0497, "grad_norm": 0.9572, "vs_heuristic": 0.135}
+{"iter": 16, "opponent": "self", "samples": 33044, "win_rate": null, "sec": 0.53, "entropy": 1.18, "value_loss": 0.213, "clip_frac": 0.0761, "grad_norm": 1.4208}
+{"iter": 17, "opponent": "self", "samples": 34349, "win_rate": null, "sec": 0.55, "entropy": 1.1437, "value_loss": 0.2064, "clip_frac": 0.1252, "grad_norm": 0.5131}
+{"iter": 18, "opponent": "past", "samples": 17032, "win_rate": 0.623046875, "sec": 0.39, "entropy": 1.0844, "value_loss": 0.2062, "clip_frac": 0.1312, "grad_norm": 0.7628}
+{"iter": 19, "opponent": "past", "samples": 17056, "win_rate": 0.66796875, "sec": 0.41, "entropy": 1.033, "value_loss": 0.2134, "clip_frac": 0.1057, "grad_norm": 1.0218}
+{"iter": 20, "opponent": "past", "samples": 15156, "win_rate": 0.912109375, "sec": 0.35, "entropy": 0.9727, "value_loss": 0.2193, "clip_frac": 0.0817, "grad_norm": 0.861, "vs_heuristic": 0.18}
+{"iter": 21, "opponent": "past", "samples": 17165, "win_rate": 0.72265625, "sec": 0.39, "entropy": 0.933, "value_loss": 0.2072, "clip_frac": 0.0935, "grad_norm": 0.7262}
+{"iter": 22, "opponent": "past", "samples": 15464, "win_rate": 0.8515625, "sec": 0.35, "entropy": 0.8789, "value_loss": 0.1999, "clip_frac": 0.1064, "grad_norm": 1.0719}
+{"iter": 23, "opponent": "self", "samples": 35755, "win_rate": null, "sec": 0.57, "entropy": 0.8998, "value_loss": 0.2052, "clip_frac": 0.1193, "grad_norm": 0.7421}
+{"iter": 24, "opponent": "self", "samples": 35578, "win_rate": null, "sec": 0.57, "entropy": 0.8332, "value_loss": 0.197, "clip_frac": 0.0866, "grad_norm": 0.7832}
+{"iter": 25, "opponent": "self", "samples": 36649, "win_rate": null, "sec": 0.63, "entropy": 0.8207, "value_loss": 0.1913, "clip_frac": 0.0873, "grad_norm": 0.7748, "vs_heuristic": 0.2025}
+{"iter": 26, "opponent": "self", "samples": 34961, "win_rate": null, "sec": 0.56, "entropy": 0.7821, "value_loss": 0.1908, "clip_frac": 0.0966, "grad_norm": 1.8168}
+{"iter": 27, "opponent": "self", "samples": 36874, "win_rate": null, "sec": 0.63, "entropy": 0.689, "value_loss": 0.1545, "clip_frac": 0.0, "grad_norm": 5.5624}
+{"iter": 28, "opponent": "heuristic", "samples": 22138, "win_rate": 0.19140625, "sec": 0.48, "entropy": 0.8095, "value_loss": 0.1545, "clip_frac": 0.0826, "grad_norm": 1.0707}
+{"iter": 29, "opponent": "past", "samples": 18879, "win_rate": 0.576171875, "sec": 0.44, "entropy": 0.728, "value_loss": 0.1746, "clip_frac": 0.0738, "grad_norm": 0.9372}
+{"iter": 30, "opponent": "self", "samples": 38399, "win_rate": null, "sec": 0.66, "entropy": 0.7093, "value_loss": 0.1689, "clip_frac": 0.1042, "grad_norm": 0.9851, "vs_heuristic": 0.285}
+{"iter": 31, "opponent": "past", "samples": 17980, "win_rate": 0.583984375, "sec": 0.42, "entropy": 0.7301, "value_loss": 0.1795, "clip_frac": 0.1247, "grad_norm": 1.1921}
+{"iter": 32, "opponent": "heuristic", "samples": 22006, "win_rate": 0.2421875, "sec": 0.47, "entropy": 0.7039, "value_loss": 0.1561, "clip_frac": 0.0924, "grad_norm": 0.6394}
+{"iter": 33, "opponent": "self", "samples": 38963, "win_rate": null, "sec": 0.68, "entropy": 0.6716, "value_loss": 0.2397, "clip_frac": 0.0392, "grad_norm": 4.3324}
+{"iter": 34, "opponent": "self", "samples": 38067, "win_rate": null, "sec": 0.64, "entropy": 0.6791, "value_loss": 0.1776, "clip_frac": 0.0848, "grad_norm": 0.7538}
+{"iter": 35, "opponent": "past", "samples": 18891, "win_rate": 0.630859375, "sec": 0.45, "entropy": 0.6802, "value_loss": 0.1859, "clip_frac": 0.0675, "grad_norm": 1.76, "vs_heuristic": 0.33}
+{"iter": 36, "opponent": "past", "samples": 19681, "win_rate": 0.560546875, "sec": 0.48, "entropy": 0.6448, "value_loss": 0.1787, "clip_frac": 0.1001, "grad_norm": 0.7197}
+{"iter": 37, "opponent": "past", "samples": 16125, "win_rate": 0.86328125, "sec": 0.42, "entropy": 0.6442, "value_loss": 0.1794, "clip_frac": 0.0643, "grad_norm": 1.1119}
+{"iter": 38, "opponent": "self", "samples": 40220, "win_rate": null, "sec": 0.71, "entropy": 0.6319, "value_loss": 0.1728, "clip_frac": 0.0818, "grad_norm": 0.5528}
+{"iter": 39, "opponent": "past", "samples": 19898, "win_rate": 0.48828125, "sec": 0.46, "entropy": 0.6384, "value_loss": 0.1688, "clip_frac": 0.1091, "grad_norm": 0.6853}
+{"iter": 40, "opponent": "heuristic", "samples": 23281, "win_rate": 0.337890625, "sec": 0.49, "entropy": 0.6367, "value_loss": 0.146, "clip_frac": 0.0956, "grad_norm": 1.1276, "vs_heuristic": 0.3725}
+{"iter": 41, "opponent": "past", "samples": 13070, "win_rate": 0.990234375, "sec": 0.31, "entropy": 0.6289, "value_loss": 0.1814, "clip_frac": 0.0678, "grad_norm": 1.3219}
+{"iter": 42, "opponent": "self", "samples": 40568, "win_rate": null, "sec": 0.69, "entropy": 0.6273, "value_loss": 0.1727, "clip_frac": 0.0894, "grad_norm": 0.6316}
+{"iter": 43, "opponent": "past", "samples": 20222, "win_rate": 0.548828125, "sec": 0.46, "entropy": 0.6324, "value_loss": 0.1718, "clip_frac": 0.095, "grad_norm": 1.0496}
+{"iter": 44, "opponent": "self", "samples": 42322, "win_rate": null, "sec": 0.73, "entropy": 0.6123, "value_loss": 0.1682, "clip_frac": 0.1233, "grad_norm": 0.8182}
+{"iter": 45, "opponent": "self", "samples": 42406, "win_rate": null, "sec": 0.73, "entropy": 0.606, "value_loss": 0.1599, "clip_frac": 0.1086, "grad_norm": 0.8313, "vs_heuristic": 0.4425}
+{"iter": 46, "opponent": "past", "samples": 21017, "win_rate": 0.57421875, "sec": 0.48, "entropy": 0.5951, "value_loss": 0.1693, "clip_frac": 0.0838, "grad_norm": 0.9997}
+{"iter": 47, "opponent": "self", "samples": 43039, "win_rate": null, "sec": 0.78, "entropy": 0.5554, "value_loss": 0.1555, "clip_frac": 0.0645, "grad_norm": 5.1811}
+{"iter": 48, "opponent": "past", "samples": 16163, "win_rate": 0.91015625, "sec": 0.37, "entropy": 0.6053, "value_loss": 0.1865, "clip_frac": 0.0712, "grad_norm": 1.3002}
+{"iter": 49, "opponent": "past", "samples": 20452, "win_rate": 0.572265625, "sec": 0.47, "entropy": 0.5992, "value_loss": 0.1635, "clip_frac": 0.0718, "grad_norm": 0.9429}
+{"iter": 50, "opponent": "self", "samples": 43367, "win_rate": null, "sec": 0.76, "entropy": 0.5805, "value_loss": 0.1655, "clip_frac": 0.0696, "grad_norm": 1.1862, "vs_heuristic": 0.425}
+{"iter": 51, "opponent": "past", "samples": 21740, "win_rate": 0.48046875, "sec": 0.5, "entropy": 0.5937, "value_loss": 0.1608, "clip_frac": 0.0905, "grad_norm": 1.6038}
+{"iter": 52, "opponent": "self", "samples": 43888, "win_rate": null, "sec": 0.76, "entropy": 0.5737, "value_loss": 0.155, "clip_frac": 0.0909, "grad_norm": 0.9532}
+{"iter": 53, "opponent": "past", "samples": 21669, "win_rate": 0.52734375, "sec": 0.51, "entropy": 0.5897, "value_loss": 0.1629, "clip_frac": 0.0833, "grad_norm": 1.2495}
+{"iter": 54, "opponent": "past", "samples": 19605, "win_rate": 0.75, "sec": 0.47, "entropy": 0.5967, "value_loss": 0.1558, "clip_frac": 0.0853, "grad_norm": 1.1716}
+{"iter": 55, "opponent": "past", "samples": 16246, "win_rate": 0.919921875, "sec": 0.37, "entropy": 0.5996, "value_loss": 0.1668, "clip_frac": 0.0754, "grad_norm": 0.8676, "vs_heuristic": 0.46}
+{"iter": 56, "opponent": "past", "samples": 20487, "win_rate": 0.662109375, "sec": 0.55, "entropy": 0.6852, "value_loss": 0.1849, "clip_frac": 0.1429, "grad_norm": 9.8121}
+{"iter": 57, "opponent": "self", "samples": 42516, "win_rate": null, "sec": 0.69, "entropy": 0.591, "value_loss": 0.1665, "clip_frac": 0.088, "grad_norm": 0.7472}
+{"iter": 58, "opponent": "self", "samples": 44199, "win_rate": null, "sec": 0.73, "entropy": 0.5714, "value_loss": 0.1532, "clip_frac": 0.0924, "grad_norm": 0.6478}
+{"iter": 59, "opponent": "heuristic", "samples": 23536, "win_rate": 0.421875, "sec": 0.5, "entropy": 0.5948, "value_loss": 0.1664, "clip_frac": 0.0794, "grad_norm": 0.909}
+{"iter": 60, "opponent": "self", "samples": 43596, "win_rate": null, "sec": 0.72, "entropy": 0.5664, "value_loss": 0.1604, "clip_frac": 0.0748, "grad_norm": 0.9781, "vs_heuristic": 0.4725}

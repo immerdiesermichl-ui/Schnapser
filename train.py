@@ -21,6 +21,7 @@ MODELS = os.path.join(os.path.dirname(__file__), "models")
 
 
 def main():
+    global MODELS
     ap = argparse.ArgumentParser()
     ap.add_argument("--iterations", type=int, default=400)
     ap.add_argument("--pairs", type=int, default=128, help="Bummerl pairs per iteration")
@@ -31,7 +32,9 @@ def main():
     ap.add_argument("--hidden", type=int, default=256)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--out", default=MODELS, help="directory for checkpoints and log")
     args = ap.parse_args()
+    MODELS = args.out
 
     os.makedirs(MODELS, exist_ok=True)
     rng = random.Random(args.seed)

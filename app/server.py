@@ -48,9 +48,20 @@ def load_elo():
             "results": []}
 
 
+def load_levels():
+    path = os.path.join(MODELS, "levels.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)["levels"]
+    return []
+
+
 def opponents():
     elo = load_elo()
-    players = [p for p in elo["players"]]
+    levels = [{"name": lv["name"], "elo": lv["elo"], "file": lv["file"], "iteration": None,
+               "search": lv.get("search"), "level": i + 1, "source": lv["source"]}
+              for i, lv in enumerate(load_levels())]
+    players = levels + [p for p in elo["players"] if not p["name"].startswith("Early-")]
     # also offer checkpoints that were trained but not yet rated
     rated = {p["file"] for p in players if p["file"]}
     if os.path.isdir(MODELS):

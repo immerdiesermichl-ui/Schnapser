@@ -343,15 +343,21 @@ async function loadOpponents() {
   const j = await api('/api/opponents');
   opponents = j.opponents;
   const sel = $('opp'); const prev = sel.value; sel.innerHTML = '';
-  const sorted = [...opponents].sort((a, b) => (b.elo ?? -1) - (a.elo ?? -1));
-  let best = null;
-  for (const o of sorted) {
+  const levels = opponents.filter(o => o.level);
+  const others = opponents.filter(o => !o.level).sort((a, b) => (b.elo ?? -1) - (a.elo ?? -1));
+  const opt = o => {
     const op = document.createElement('option'); op.value = o.name;
     op.textContent = `${o.name}${o.elo != null ? ` · Elo ${Math.round(o.elo)}` : ' · unrated'}`;
-    sel.appendChild(op);
-    if (!best && o.name.startsWith('AI') && o.elo != null) best = o.name;
+    return op;
+  };
+  if (levels.length) {
+    const g = document.createElement('optgroup'); g.label = 'Difficulty levels';
+    levels.forEach(o => g.appendChild(opt(o))); sel.appendChild(g);
   }
-  sel.value = prev || best || sorted[0].name;
+  const g2 = document.createElement('optgroup'); g2.label = 'All rated players';
+  others.forEach(o => g2.appendChild(opt(o))); sel.appendChild(g2);
+  const fallback = levels.length ? levels[levels.length - 1].name : (others[0] && others[0].name);
+  sel.value = (prev && opponents.some(o => o.name === prev)) ? prev : fallback;
   $('myElo').textContent = Math.round(j.profile.elo);
 }
 

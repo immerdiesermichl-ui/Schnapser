@@ -1,0 +1,40 @@
+{
+ "anchor": "Random = 1000",
+ "levels": [
+  {
+   "name": "Level 1 \u2013 Anf\u00e4nger",
+   "source": "Early-0005",
+   "elo": 1328.4,
+   "file": "levels/level1.npz",
+   "search": null
+  },
+  {
+   "name": "Level 2 \u2013 Gelegenheitsspieler",
+   "source": "Early-0015",
+   "elo": 1456.7,
+   "file": "levels/level2.npz",
+   "search": null
+  },
+  {
+   "name": "Level 3 \u2013 Vereinsspieler",
+   "source": "Early-0040",
+   "elo": 1630.7,
+   "file": "levels/level3.npz",
+   "search": null
+  },
+  {
+   "name": "Level 4 \u2013 Experte",
+   "source": "AI-0200",
+   "elo": 1830.9,
+   "file": "levels/level4.npz",
+   "search": null
+  },
+  {
+   "name": "Level 5 \u2013 Meister",
+   "source": "AI-2700+Search",
+   "elo": 2134.2,
+   "file": "levels/level5.npz",
+   "search": 128
+  }
+ ]
+}

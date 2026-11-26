@@ -12,6 +12,8 @@ python3 -m venv .venv
 
 .venv/bin/python train.py --iterations 3000 --pairs 256 --checkpoint-every 100   # ~35 min
 .venv/bin/python evaluate.py                                                    # Elo league
+.venv/bin/python train.py --iterations 60 --checkpoint-every 5 --seed 1 --out models/early
+.venv/bin/python levels.py                                                      # pick 5 difficulty levels
 .venv/bin/python app/server.py                                                  # http://localhost:8765
 ```
 
@@ -28,6 +30,7 @@ Run the tests with `.venv/bin/python -m pytest -q`.
 | Search | `schnapsen/search.py` | Lookahead at play time: samples deals consistent with everything the AI knows (including voids proven by forced following), plays every move to the end with the network, and picks the best average. Once the talon is used up, the rest of the deal is solved exactly with alpha-beta minimax. |
 | Training | `train.py` | Self-play PPO: half the games against itself, the rest against past checkpoints and the heuristic bot. Reward = game points won or lost per deal. |
 | Elo league | `evaluate.py`, `schnapsen/elo.py` | Each checkpoint plays duplicate Bummerls (same cards, seats swapped) against Random, Heuristic and earlier checkpoints; ratings are a joint Bradley-Terry fit, anchored at Random = 1000. |
+| Levels | `levels.py` | Rates extra early-training checkpoints in the same league and saves five difficulty levels with well-spread Elo (copied to `models/levels/`, listed in `models/levels.json`), so retraining never overwrites them. |
 | App | `app/server.py`, `app/static/index.html` | Play Bummerls against any rated checkpoint or the search AI, with real double-German card images (`app/static/cards/`). Optional AI advice shows, for your own cards, the network's move probabilities and the search's evaluation. Your own Elo is updated after every Bummerl against the opponent's league rating (stored in `data/profile.json`). |
 
 ## Simplifications
