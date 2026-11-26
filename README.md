@@ -1,0 +1,35 @@
+# Schnapser
+
+Austrian **Schnapsen** (20 cards, Bummerl to 7) with a self-taught AI opponent, an Elo
+league that tracks how the AI improves during training, and a browser app to play against it.
+The rules implemented are in [rules.md](rules.md).
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+.venv/bin/python train.py --iterations 3000 --pairs 256 --checkpoint-every 100   # ~35 min
+.venv/bin/python evaluate.py                                                    # Elo league
+.venv/bin/python app/server.py                                                  # http://localhost:8765
+```
+
+Run the tests with `.venv/bin/python -m pytest -q`.
+
+## How it fits together
+
+| Part | File | What it does |
+|---|---|---|
+| Game engine | `schnapsen/engine.py` | Dealing, trump, talon, free play vs. Farbzwang/Stichzwang, marriages (20/40, only count after a trick), trump-Unter exchange, closing the talon, going out at 66, last trick, Bummerl with Schneider. |
+| Observation | `schnapsen/encode.py` | What one player is allowed to know (own hand, played cards, shown cards, scores). The AI never sees the opponent's hidden cards or the talon. |
+| Network | `schnapsen/net.py` | Policy/value MLP in pure numpy (manual backprop, Adam, PPO-clip loss). |
+| Bots | `schnapsen/bots.py` | `RandomBot`, a rule-based `HeuristicBot`, and `NetBot` (the AI). |
+| Training | `train.py` | Self-play PPO: half the games against itself, the rest against past checkpoints and the heuristic bot. Reward = game points won or lost per deal. |
+| Elo league | `evaluate.py`, `schnapsen/elo.py` | Each checkpoint plays duplicate Bummerls (same cards, seats swapped) against Random, Heuristic and earlier checkpoints; ratings are a joint Bradley-Terry fit, anchored at Random = 1000. |
+| App | `app/server.py`, `app/static/index.html` | Play Bummerls against any rated checkpoint. Your own Elo is updated after every Bummerl against the opponent's league rating (stored in `data/profile.json`). |
+
+## Simplifications
+
+- Going out ("genug") is automatic as soon as a player has 66, since waiting can never help.
+- Illegal moves are not offered, so revoking and false "genug" calls cannot happen.

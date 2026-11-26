@@ -1,0 +1,1237 @@
+{
+ "anchor": "Random = 1000",
+ "players": [
+  {
+   "name": "Random",
+   "elo": 1000.0,
+   "iteration": null,
+   "file": null
+  },
+  {
+   "name": "Heuristic",
+   "elo": 1558.2,
+   "iteration": null,
+   "file": null
+  },
+  {
+   "name": "AI-0000",
+   "elo": 921.7,
+   "iteration": 0,
+   "file": "ckpt_0000.npz"
+  },
+  {
+   "name": "AI-0100",
+   "elo": 1627.2,
+   "iteration": 100,
+   "file": "ckpt_0100.npz"
+  },
+  {
+   "name": "AI-0200",
+   "elo": 1677.4,
+   "iteration": 200,
+   "file": "ckpt_0200.npz"
+  },
+  {
+   "name": "AI-0300",
+   "elo": 1736.0,
+   "iteration": 300,
+   "file": "ckpt_0300.npz"
+  },
+  {
+   "name": "AI-0400",
+   "elo": 1762.3,
+   "iteration": 400,
+   "file": "ckpt_0400.npz"
+  },
+  {
+   "name": "AI-0500",
+   "elo": 1768.2,
+   "iteration": 500,
+   "file": "ckpt_0500.npz"
+  },
+  {
+   "name": "AI-0600",
+   "elo": 1792.1,
+   "iteration": 600,
+   "file": "ckpt_0600.npz"
+  },
+  {
+   "name": "AI-0700",
+   "elo": 1792.2,
+   "iteration": 700,
+   "file": "ckpt_0700.npz"
+  },
+  {
+   "name": "AI-0800",
+   "elo": 1810.7,
+   "iteration": 800,
+   "file": "ckpt_0800.npz"
+  },
+  {
+   "name": "AI-0900",
+   "elo": 1823.5,
+   "iteration": 900,
+   "file": "ckpt_0900.npz"
+  },
+  {
+   "name": "AI-1000",
+   "elo": 1824.3,
+   "iteration": 1000,
+   "file": "ckpt_1000.npz"
+  },
+  {
+   "name": "AI-1100",
+   "elo": 1825.3,
+   "iteration": 1100,
+   "file": "ckpt_1100.npz"
+  },
+  {
+   "name": "AI-1200",
+   "elo": 1830.5,
+   "iteration": 1200,
+   "file": "ckpt_1200.npz"
+  },
+  {
+   "name": "AI-1300",
+   "elo": 1843.6,
+   "iteration": 1300,
+   "file": "ckpt_1300.npz"
+  },
+  {
+   "name": "AI-1400",
+   "elo": 1859.6,
+   "iteration": 1400,
+   "file": "ckpt_1400.npz"
+  },
+  {
+   "name": "AI-1500",
+   "elo": 1857.5,
+   "iteration": 1500,
+   "file": "ckpt_1500.npz"
+  },
+  {
+   "name": "AI-1600",
+   "elo": 1847.5,
+   "iteration": 1600,
+   "file": "ckpt_1600.npz"
+  },
+  {
+   "name": "AI-1700",
+   "elo": 1864.3,
+   "iteration": 1700,
+   "file": "ckpt_1700.npz"
+  },
+  {
+   "name": "AI-1800",
+   "elo": 1869.1,
+   "iteration": 1800,
+   "file": "ckpt_1800.npz"
+  },
+  {
+   "name": "AI-1900",
+   "elo": 1857.4,
+   "iteration": 1900,
+   "file": "ckpt_1900.npz"
+  },
+  {
+   "name": "AI-2000",
+   "elo": 1861.5,
+   "iteration": 2000,
+   "file": "ckpt_2000.npz"
+  },
+  {
+   "name": "AI-2100",
+   "elo": 1856.2,
+   "iteration": 2100,
+   "file": "ckpt_2100.npz"
+  },
+  {
+   "name": "AI-2200",
+   "elo": 1877.6,
+   "iteration": 2200,
+   "file": "ckpt_2200.npz"
+  },
+  {
+   "name": "AI-2300",
+   "elo": 1866.3,
+   "iteration": 2300,
+   "file": "ckpt_2300.npz"
+  },
+  {
+   "name": "AI-2400",
+   "elo": 1870.3,
+   "iteration": 2400,
+   "file": "ckpt_2400.npz"
+  },
+  {
+   "name": "AI-2500",
+   "elo": 1869.8,
+   "iteration": 2500,
+   "file": "ckpt_2500.npz"
+  },
+  {
+   "name": "AI-2600",
+   "elo": 1883.8,
+   "iteration": 2600,
+   "file": "ckpt_2600.npz"
+  },
+  {
+   "name": "AI-2700",
+   "elo": 1883.9,
+   "iteration": 2700,
+   "file": "ckpt_2700.npz"
+  },
+  {
+   "name": "AI-2800",
+   "elo": 1875.5,
+   "iteration": 2800,
+   "file": "ckpt_2800.npz"
+  },
+  {
+   "name": "AI-2900",
+   "elo": 1874.4,
+   "iteration": 2900,
+   "file": "ckpt_2900.npz"
+  },
+  {
+   "name": "AI-3000",
+   "elo": 1878.5,
+   "iteration": 3000,
+   "file": "ckpt_3000.npz"
+  }
+ ],
+ "results": [
+  {
+   "a": "Heuristic",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-0000",
+   "b": "Random",
+   "wins_a": 85,
+   "wins_b": 115
+  },
+  {
+   "a": "AI-0000",
+   "b": "Heuristic",
+   "wins_a": 1,
+   "wins_b": 199
+  },
+  {
+   "a": "AI-0100",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0100",
+   "b": "Heuristic",
+   "wins_a": 118,
+   "wins_b": 82
+  },
+  {
+   "a": "AI-0100",
+   "b": "AI-0000",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0200",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-0200",
+   "b": "Heuristic",
+   "wins_a": 141,
+   "wins_b": 59
+  },
+  {
+   "a": "AI-0200",
+   "b": "AI-0100",
+   "wins_a": 112,
+   "wins_b": 88
+  },
+  {
+   "a": "AI-0200",
+   "b": "AI-0000",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0300",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0300",
+   "b": "Heuristic",
+   "wins_a": 154,
+   "wins_b": 46
+  },
+  {
+   "a": "AI-0300",
+   "b": "AI-0200",
+   "wins_a": 117,
+   "wins_b": 83
+  },
+  {
+   "a": "AI-0300",
+   "b": "AI-0100",
+   "wins_a": 136,
+   "wins_b": 64
+  },
+  {
+   "a": "AI-0400",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-0400",
+   "b": "Heuristic",
+   "wins_a": 157,
+   "wins_b": 43
+  },
+  {
+   "a": "AI-0400",
+   "b": "AI-0300",
+   "wins_a": 109,
+   "wins_b": 91
+  },
+  {
+   "a": "AI-0400",
+   "b": "AI-0200",
+   "wins_a": 129,
+   "wins_b": 71
+  },
+  {
+   "a": "AI-0400",
+   "b": "AI-0000",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0500",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-0500",
+   "b": "Heuristic",
+   "wins_a": 149,
+   "wins_b": 51
+  },
+  {
+   "a": "AI-0500",
+   "b": "AI-0400",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-0500",
+   "b": "AI-0300",
+   "wins_a": 114,
+   "wins_b": 86
+  },
+  {
+   "a": "AI-0500",
+   "b": "AI-0100",
+   "wins_a": 140,
+   "wins_b": 60
+  },
+  {
+   "a": "AI-0600",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-0600",
+   "b": "Heuristic",
+   "wins_a": 163,
+   "wins_b": 37
+  },
+  {
+   "a": "AI-0600",
+   "b": "AI-0500",
+   "wins_a": 112,
+   "wins_b": 88
+  },
+  {
+   "a": "AI-0600",
+   "b": "AI-0400",
+   "wins_a": 108,
+   "wins_b": 92
+  },
+  {
+   "a": "AI-0600",
+   "b": "AI-0200",
+   "wins_a": 136,
+   "wins_b": 64
+  },
+  {
+   "a": "AI-0700",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-0700",
+   "b": "Heuristic",
+   "wins_a": 161,
+   "wins_b": 39
+  },
+  {
+   "a": "AI-0700",
+   "b": "AI-0600",
+   "wins_a": 94,
+   "wins_b": 106
+  },
+  {
+   "a": "AI-0700",
+   "b": "AI-0500",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-0700",
+   "b": "AI-0300",
+   "wins_a": 122,
+   "wins_b": 78
+  },
+  {
+   "a": "AI-0800",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-0800",
+   "b": "Heuristic",
+   "wins_a": 152,
+   "wins_b": 48
+  },
+  {
+   "a": "AI-0800",
+   "b": "AI-0700",
+   "wins_a": 97,
+   "wins_b": 103
+  },
+  {
+   "a": "AI-0800",
+   "b": "AI-0600",
+   "wins_a": 108,
+   "wins_b": 92
+  },
+  {
+   "a": "AI-0800",
+   "b": "AI-0400",
+   "wins_a": 121,
+   "wins_b": 79
+  },
+  {
+   "a": "AI-0800",
+   "b": "AI-0000",
+   "wins_a": 197,
+   "wins_b": 3
+  },
+  {
+   "a": "AI-0900",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-0900",
+   "b": "Heuristic",
+   "wins_a": 166,
+   "wins_b": 34
+  },
+  {
+   "a": "AI-0900",
+   "b": "AI-0800",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-0900",
+   "b": "AI-0700",
+   "wins_a": 112,
+   "wins_b": 88
+  },
+  {
+   "a": "AI-0900",
+   "b": "AI-0500",
+   "wins_a": 113,
+   "wins_b": 87
+  },
+  {
+   "a": "AI-0900",
+   "b": "AI-0100",
+   "wins_a": 153,
+   "wins_b": 47
+  },
+  {
+   "a": "AI-1000",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-1000",
+   "b": "Heuristic",
+   "wins_a": 172,
+   "wins_b": 28
+  },
+  {
+   "a": "AI-1000",
+   "b": "AI-0900",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-1000",
+   "b": "AI-0800",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-1000",
+   "b": "AI-0600",
+   "wins_a": 120,
+   "wins_b": 80
+  },
+  {
+   "a": "AI-1000",
+   "b": "AI-0200",
+   "wins_a": 141,
+   "wins_b": 59
+  },
+  {
+   "a": "AI-1100",
+   "b": "Random",
+   "wins_a": 196,
+   "wins_b": 4
+  },
+  {
+   "a": "AI-1100",
+   "b": "Heuristic",
+   "wins_a": 167,
+   "wins_b": 33
+  },
+  {
+   "a": "AI-1100",
+   "b": "AI-1000",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-1100",
+   "b": "AI-0900",
+   "wins_a": 94,
+   "wins_b": 106
+  },
+  {
+   "a": "AI-1100",
+   "b": "AI-0700",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-1100",
+   "b": "AI-0300",
+   "wins_a": 128,
+   "wins_b": 72
+  },
+  {
+   "a": "AI-1200",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-1200",
+   "b": "Heuristic",
+   "wins_a": 166,
+   "wins_b": 34
+  },
+  {
+   "a": "AI-1200",
+   "b": "AI-1100",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-1200",
+   "b": "AI-1000",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-1200",
+   "b": "AI-0800",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-1200",
+   "b": "AI-0400",
+   "wins_a": 125,
+   "wins_b": 75
+  },
+  {
+   "a": "AI-1300",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-1300",
+   "b": "Heuristic",
+   "wins_a": 157,
+   "wins_b": 43
+  },
+  {
+   "a": "AI-1300",
+   "b": "AI-1200",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-1300",
+   "b": "AI-1100",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-1300",
+   "b": "AI-0900",
+   "wins_a": 113,
+   "wins_b": 87
+  },
+  {
+   "a": "AI-1300",
+   "b": "AI-0500",
+   "wins_a": 128,
+   "wins_b": 72
+  },
+  {
+   "a": "AI-1400",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-1400",
+   "b": "Heuristic",
+   "wins_a": 169,
+   "wins_b": 31
+  },
+  {
+   "a": "AI-1400",
+   "b": "AI-1300",
+   "wins_a": 106,
+   "wins_b": 94
+  },
+  {
+   "a": "AI-1400",
+   "b": "AI-1200",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-1400",
+   "b": "AI-1000",
+   "wins_a": 118,
+   "wins_b": 82
+  },
+  {
+   "a": "AI-1400",
+   "b": "AI-0600",
+   "wins_a": 124,
+   "wins_b": 76
+  },
+  {
+   "a": "AI-1500",
+   "b": "Random",
+   "wins_a": 197,
+   "wins_b": 3
+  },
+  {
+   "a": "AI-1500",
+   "b": "Heuristic",
+   "wins_a": 173,
+   "wins_b": 27
+  },
+  {
+   "a": "AI-1500",
+   "b": "AI-1400",
+   "wins_a": 97,
+   "wins_b": 103
+  },
+  {
+   "a": "AI-1500",
+   "b": "AI-1300",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-1500",
+   "b": "AI-1100",
+   "wins_a": 113,
+   "wins_b": 87
+  },
+  {
+   "a": "AI-1500",
+   "b": "AI-0700",
+   "wins_a": 120,
+   "wins_b": 80
+  },
+  {
+   "a": "AI-1600",
+   "b": "Random",
+   "wins_a": 195,
+   "wins_b": 5
+  },
+  {
+   "a": "AI-1600",
+   "b": "Heuristic",
+   "wins_a": 162,
+   "wins_b": 38
+  },
+  {
+   "a": "AI-1600",
+   "b": "AI-1500",
+   "wins_a": 100,
+   "wins_b": 100
+  },
+  {
+   "a": "AI-1600",
+   "b": "AI-1400",
+   "wins_a": 95,
+   "wins_b": 105
+  },
+  {
+   "a": "AI-1600",
+   "b": "AI-1200",
+   "wins_a": 108,
+   "wins_b": 92
+  },
+  {
+   "a": "AI-1600",
+   "b": "AI-0800",
+   "wins_a": 112,
+   "wins_b": 88
+  },
+  {
+   "a": "AI-1700",
+   "b": "Random",
+   "wins_a": 196,
+   "wins_b": 4
+  },
+  {
+   "a": "AI-1700",
+   "b": "Heuristic",
+   "wins_a": 174,
+   "wins_b": 26
+  },
+  {
+   "a": "AI-1700",
+   "b": "AI-1600",
+   "wins_a": 111,
+   "wins_b": 89
+  },
+  {
+   "a": "AI-1700",
+   "b": "AI-1500",
+   "wins_a": 93,
+   "wins_b": 107
+  },
+  {
+   "a": "AI-1700",
+   "b": "AI-1300",
+   "wins_a": 111,
+   "wins_b": 89
+  },
+  {
+   "a": "AI-1700",
+   "b": "AI-0900",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-1800",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-1800",
+   "b": "Heuristic",
+   "wins_a": 168,
+   "wins_b": 32
+  },
+  {
+   "a": "AI-1800",
+   "b": "AI-1700",
+   "wins_a": 105,
+   "wins_b": 95
+  },
+  {
+   "a": "AI-1800",
+   "b": "AI-1600",
+   "wins_a": 96,
+   "wins_b": 104
+  },
+  {
+   "a": "AI-1800",
+   "b": "AI-1400",
+   "wins_a": 109,
+   "wins_b": 91
+  },
+  {
+   "a": "AI-1800",
+   "b": "AI-1000",
+   "wins_a": 118,
+   "wins_b": 82
+  },
+  {
+   "a": "AI-1900",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-1900",
+   "b": "Heuristic",
+   "wins_a": 173,
+   "wins_b": 27
+  },
+  {
+   "a": "AI-1900",
+   "b": "AI-1800",
+   "wins_a": 93,
+   "wins_b": 107
+  },
+  {
+   "a": "AI-1900",
+   "b": "AI-1700",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-1900",
+   "b": "AI-1500",
+   "wins_a": 100,
+   "wins_b": 100
+  },
+  {
+   "a": "AI-1900",
+   "b": "AI-1100",
+   "wins_a": 111,
+   "wins_b": 89
+  },
+  {
+   "a": "AI-2000",
+   "b": "Random",
+   "wins_a": 195,
+   "wins_b": 5
+  },
+  {
+   "a": "AI-2000",
+   "b": "Heuristic",
+   "wins_a": 175,
+   "wins_b": 25
+  },
+  {
+   "a": "AI-2000",
+   "b": "AI-1900",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-2000",
+   "b": "AI-1800",
+   "wins_a": 96,
+   "wins_b": 104
+  },
+  {
+   "a": "AI-2000",
+   "b": "AI-1600",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-2000",
+   "b": "AI-1200",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-2100",
+   "b": "Random",
+   "wins_a": 195,
+   "wins_b": 5
+  },
+  {
+   "a": "AI-2100",
+   "b": "Heuristic",
+   "wins_a": 170,
+   "wins_b": 30
+  },
+  {
+   "a": "AI-2100",
+   "b": "AI-2000",
+   "wins_a": 105,
+   "wins_b": 95
+  },
+  {
+   "a": "AI-2100",
+   "b": "AI-1900",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2100",
+   "b": "AI-1700",
+   "wins_a": 87,
+   "wins_b": 113
+  },
+  {
+   "a": "AI-2100",
+   "b": "AI-1300",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2200",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-2200",
+   "b": "Heuristic",
+   "wins_a": 173,
+   "wins_b": 27
+  },
+  {
+   "a": "AI-2200",
+   "b": "AI-2100",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-2200",
+   "b": "AI-2000",
+   "wins_a": 97,
+   "wins_b": 103
+  },
+  {
+   "a": "AI-2200",
+   "b": "AI-1800",
+   "wins_a": 105,
+   "wins_b": 95
+  },
+  {
+   "a": "AI-2200",
+   "b": "AI-1400",
+   "wins_a": 111,
+   "wins_b": 89
+  },
+  {
+   "a": "AI-2300",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-2300",
+   "b": "Heuristic",
+   "wins_a": 167,
+   "wins_b": 33
+  },
+  {
+   "a": "AI-2300",
+   "b": "AI-2200",
+   "wins_a": 98,
+   "wins_b": 102
+  },
+  {
+   "a": "AI-2300",
+   "b": "AI-2100",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2300",
+   "b": "AI-1900",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-2300",
+   "b": "AI-1500",
+   "wins_a": 109,
+   "wins_b": 91
+  },
+  {
+   "a": "AI-2400",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-2400",
+   "b": "Heuristic",
+   "wins_a": 169,
+   "wins_b": 31
+  },
+  {
+   "a": "AI-2400",
+   "b": "AI-2300",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2400",
+   "b": "AI-2200",
+   "wins_a": 97,
+   "wins_b": 103
+  },
+  {
+   "a": "AI-2400",
+   "b": "AI-2000",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-2400",
+   "b": "AI-1600",
+   "wins_a": 103,
+   "wins_b": 97
+  },
+  {
+   "a": "AI-2500",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-2500",
+   "b": "Heuristic",
+   "wins_a": 171,
+   "wins_b": 29
+  },
+  {
+   "a": "AI-2500",
+   "b": "AI-2400",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-2500",
+   "b": "AI-2300",
+   "wins_a": 106,
+   "wins_b": 94
+  },
+  {
+   "a": "AI-2500",
+   "b": "AI-2100",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-2500",
+   "b": "AI-1700",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2600",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-2600",
+   "b": "Heuristic",
+   "wins_a": 170,
+   "wins_b": 30
+  },
+  {
+   "a": "AI-2600",
+   "b": "AI-2500",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-2600",
+   "b": "AI-2400",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-2600",
+   "b": "AI-2200",
+   "wins_a": 103,
+   "wins_b": 97
+  },
+  {
+   "a": "AI-2600",
+   "b": "AI-1800",
+   "wins_a": 107,
+   "wins_b": 93
+  },
+  {
+   "a": "AI-2700",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-2700",
+   "b": "Heuristic",
+   "wins_a": 179,
+   "wins_b": 21
+  },
+  {
+   "a": "AI-2700",
+   "b": "AI-2600",
+   "wins_a": 105,
+   "wins_b": 95
+  },
+  {
+   "a": "AI-2700",
+   "b": "AI-2500",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-2700",
+   "b": "AI-2300",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-2700",
+   "b": "AI-1900",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-2800",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-2800",
+   "b": "Heuristic",
+   "wins_a": 180,
+   "wins_b": 20
+  },
+  {
+   "a": "AI-2800",
+   "b": "AI-2700",
+   "wins_a": 98,
+   "wins_b": 102
+  },
+  {
+   "a": "AI-2800",
+   "b": "AI-2600",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-2800",
+   "b": "AI-2400",
+   "wins_a": 98,
+   "wins_b": 102
+  },
+  {
+   "a": "AI-2800",
+   "b": "AI-2000",
+   "wins_a": 100,
+   "wins_b": 100
+  },
+  {
+   "a": "AI-2900",
+   "b": "Random",
+   "wins_a": 200,
+   "wins_b": 0
+  },
+  {
+   "a": "AI-2900",
+   "b": "Heuristic",
+   "wins_a": 169,
+   "wins_b": 31
+  },
+  {
+   "a": "AI-2900",
+   "b": "AI-2800",
+   "wins_a": 103,
+   "wins_b": 97
+  },
+  {
+   "a": "AI-2900",
+   "b": "AI-2700",
+   "wins_a": 103,
+   "wins_b": 97
+  },
+  {
+   "a": "AI-2900",
+   "b": "AI-2500",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
+   "a": "AI-2900",
+   "b": "AI-2100",
+   "wins_a": 98,
+   "wins_b": 102
+  },
+  {
+   "a": "AI-3000",
+   "b": "Random",
+   "wins_a": 198,
+   "wins_b": 2
+  },
+  {
+   "a": "AI-3000",
+   "b": "Heuristic",
+   "wins_a": 176,
+   "wins_b": 24
+  },
+  {
+   "a": "AI-3000",
+   "b": "AI-2900",
+   "wins_a": 101,
+   "wins_b": 99
+  },
+  {
+   "a": "AI-3000",
+   "b": "AI-2800",
+   "wins_a": 99,
+   "wins_b": 101
+  },
+  {
+   "a": "AI-3000",
+   "b": "AI-2600",
+   "wins_a": 103,
+   "wins_b": 97
+  },
+  {
+   "a": "AI-3000",
+   "b": "AI-2200",
+   "wins_a": 96,
+   "wins_b": 104
+  }
+ ]
+}
