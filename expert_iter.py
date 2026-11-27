@@ -38,6 +38,9 @@ def _agent(spec, seed):
     objective = spec[3] if len(spec) > 3 else "points"
     inference = spec[4] if len(spec) > 4 else 0
     net = PolicyValueNet.load(path)
+    if kind == "oracle":
+        from schnapsen.search import OracleBot
+        return OracleBot(net, seed=seed)
     if kind == "search":
         return SearchBot(net, worlds=worlds, seed=seed, objective=objective, inference=inference)
     return NetBot(net)

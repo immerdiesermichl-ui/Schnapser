@@ -228,3 +228,47 @@ class SearchBot:
             onehot[np.arange(len(items)), out] = 1.0
             self.last = (obs, mask, onehot)
         return out
+
+
+class OracleBot(SearchBot):
+    """Cheating reference player: same search, but it sees the true deal.
+
+    Not a fair opponent; used only to measure how much strength is lost to
+    hidden information (an upper bound for this kind of search).
+    """
+
+    def act_batch(self, items):
+        out = [None] * len(items)
+        sims, owners, utils = [], [], {}
+        for k, (d, p, rem) in enumerate(items):
+            acts = d.legal_actions()
+            if len(acts) == 1:
+                out[k] = acts[0]
+                continue
+            prior = self._prior(d, p, rem)
+            util, ulo, uhi = self._util(p, rem, d.forehand)
+            if d.strict():  # no more draws: the true position can be solved exactly
+                best = None
+                for a in sorted(acts, key=lambda a: -prior[a]):
+                    c = d.clone(); c.step(a)
+                    alpha = -1e9 if best is None else best[0]
+                    v = minimax(c, p, alpha, 1e9, util, ulo, uhi)
+                    if best is None or v > best[0]:
+                        best = (v, a)
+                    if v >= uhi:
+                        break
+                out[k] = best[1]
+                continue
+            utils[k] = (util, prior)
+            for a in acts:
+                c = d.clone(); c.step(a)
+                sims.append((c, rem)); owners.append((k, a))
+        if sims:
+            rollout(self.net, sims)
+            vals: dict[int, dict[int, float]] = {}
+            for (k, a), (s, _) in zip(owners, sims):
+                vals.setdefault(k, {})[a] = utils[k][0](s)
+            for k, v in vals.items():
+                prior = utils[k][1]
+                out[k] = max(v, key=lambda a: v[a] + 1e-6 * prior[a])
+        return out
