@@ -139,7 +139,7 @@ class SearchBot:
             top = max(values.values())
             winners = [a for a in acts if values[a] == top]
             best = {a: (1 / len(winners) if a in winners else 0.0) for a in acts}
-            return {"policy": policy, "values": values, "best_share": best,
+            return {"policy": policy, "values": values, "best_share": best, "confidence": best,
                     "method": "exact – all cards known", "objective": self.objective}
         n = worlds or self.worlds
         sims = []
@@ -153,7 +153,15 @@ class SearchBot:
         share = (is_best / is_best.sum(axis=1, keepdims=True)).mean(axis=0)
         values = {a: float(res[:, i].mean()) for i, a in enumerate(acts)}
         best = {a: float(share[i]) for i, a in enumerate(acts)}
-        return {"policy": policy, "values": values, "best_share": best,
+        # confidence: how often each move has the best average when the sampled
+        # deals are re-drawn (bootstrap); close calls come out near 50:50
+        brng = np.random.default_rng(self.rng.randrange(1 << 30))
+        idx = brng.integers(0, n, size=(500, n))
+        means = res[idx].mean(axis=1)  # (500, moves)
+        top = means >= means.max(axis=1, keepdims=True) - 1e-9
+        conf_arr = (top / top.sum(axis=1, keepdims=True)).mean(axis=0)
+        conf = {a: float(conf_arr[i]) for i, a in enumerate(acts)}
+        return {"policy": policy, "values": values, "best_share": best, "confidence": conf,
                 "method": f"{n} sampled deals", "objective": self.objective}
 
     def _worlds(self, d: Deal, p: int, rem, n: int) -> list[Deal]:

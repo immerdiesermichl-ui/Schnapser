@@ -304,23 +304,29 @@ async function renderAdvice() {
   }
   const best = advice.moves[0].action;
   const maxP = Math.max(...advice.moves.map(m => m.policy));
-  box.innerHTML = `<table><tr><th>Move</th><th>Network</th><th>Best in</th><th>Ø pts</th></tr>` +
+  const confs = advice.moves.map(m => m.confidence);
+  const allEqual = confs.length > 1 && Math.max(...confs) - Math.min(...confs) < 0.02;
+  box.innerHTML = (allEqual ? `<div class="label" style="text-transform:none;letter-spacing:0;color:var(--accent);margin-bottom:6px">
+      All moves lead to the same result here – it doesn't matter which one you play.</div>` : '') +
+    `<table><tr><th>Move</th><th>Confidence</th><th>Ø pts</th><th>Instinct</th></tr>` +
     advice.moves.map(m => `<tr class="${m.action === best ? 'best' : ''}"><td>${m.label}</td>
-      <td>${(m.policy * 100).toFixed(0)}%<div class="bar" style="width:${(m.policy / Math.max(maxP, 1e-9) * 50).toFixed(0)}px"></div></td>
-      <td>${(m.best_share * 100).toFixed(0)}%<div class="bar" style="background:#c792ea;width:${(m.best_share * 50).toFixed(0)}px"></div></td>
-      <td>${m.value >= 0 ? '+' : ''}${m.value.toFixed(2)}</td></tr>`).join('') + `</table>
+      <td>${(m.confidence * 100).toFixed(0)}%<div class="bar" style="background:#c792ea;width:${(m.confidence * 50).toFixed(0)}px"></div></td>
+      <td>${m.value >= 0 ? '+' : ''}${m.value.toFixed(2)}</td>
+      <td>${(m.policy * 100).toFixed(0)}%</td></tr>`).join('') + `</table>
     <div class="label" style="margin-top:8px;text-transform:none;letter-spacing:0">
-      <b>Network</b>: how likely the trained AI is to play this move with your cards (its instinct).
-      <b>Best in</b>: share of sampled deals in which this move turned out best.
-      <b>Ø pts</b>: average game points for you after looking ahead (${advice.method}); + is good for you.
-      The top row is what the search AI would play. It only uses what you can see.</div>`;
+      <b>Confidence</b>: how sure the AI is that this move is the best one, after looking ahead
+      (${advice.method}). Close decisions show up as e.g. 50:50.
+      <b>Ø pts</b>: average game points for you with this move; + is good for you.
+      <b>Instinct</b>: the trained network's gut choice without lookahead. It is trained to be decisive, so it is
+      almost always near 0% or 100% and says little about how close a decision is.
+      The top row is what the Meister would play. It only uses what you can see.</div>`;
   // badges on cards / buttons
   document.querySelectorAll('[data-action]').forEach(el => {
     el.querySelectorAll('.hintb').forEach(x => x.remove());
     const m = advice.moves.find(m => m.action === +el.dataset.action);
     if (!m) return;
-    if (el.classList.contains('card')) el.insertAdjacentHTML('beforeend', `<span class="hintb ${m.action === best ? 'best' : ''}">${(m.policy * 100).toFixed(0)}%</span>`);
-    else el.textContent = el.textContent.replace(/ · \d+%$/, '') + ` · ${(m.policy * 100).toFixed(0)}%`;
+    if (el.classList.contains('card')) el.insertAdjacentHTML('beforeend', `<span class="hintb ${m.action === best ? 'best' : ''}">${(m.confidence * 100).toFixed(0)}%</span>`);
+    else el.textContent = el.textContent.replace(/ · \d+%$/, '') + ` · ${(m.confidence * 100).toFixed(0)}%`;
   });
 }
 $('adviceToggle').onchange = e => {

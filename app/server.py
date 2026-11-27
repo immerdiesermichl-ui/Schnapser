@@ -118,9 +118,10 @@ def hint(g):
         raise ValueError("not your turn")
     res = advisor().analyze(d, HUMAN, b.remaining)
     moves = [{"action": a, "label": action_label(a, d.trump), "policy": round(res["policy"][a], 4),
-              "value": round(res["values"][a], 3), "best_share": round(res["best_share"][a], 4)}
+              "value": round(res["values"][a], 3), "best_share": round(res["best_share"][a], 4),
+              "confidence": round(res["confidence"][a], 4)}
              for a in d.legal_actions()]
-    moves.sort(key=lambda m: (-m["value"], -m["policy"]))
+    moves.sort(key=lambda m: (-m["value"], -m["confidence"], -m["policy"]))
     return {"moves": moves, "method": res["method"]}
 
 
