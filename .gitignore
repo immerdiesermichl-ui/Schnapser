@@ -13,3 +13,6 @@ models/bummerl/
 models/points_ctrl/
 bummerl.out
 points_ctrl.out
+models/long/
+long.out
+step3.out

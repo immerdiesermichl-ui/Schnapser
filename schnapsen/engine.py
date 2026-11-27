@@ -106,6 +106,13 @@ class Deal:
         self.end_reason = ""
         self.log: list[dict] = []
         self.last_trick: tuple | None = None  # (leader, lead_card, follow_card, winner)
+        # For inference (replaying the deal under a hypothesis). An agent may only use
+        # initial_hands[own seat]; for the opponent's entries in draw_log only who/when.
+        self.history: list[tuple[int, int]] = []  # (player, action)
+        self.initial_hands = [list(self.hands[0]), list(self.hands[1])]
+        self.initial_turnup = deck[6]
+        self.draw_log: list[tuple[int, int, int, bool]] = []  # (history index, player, card, from turn-up)
+        self.exchanges: list[tuple[int, int, int, int]] = []  # (history index, player, jack, received)
 
     # ------------------------------------------------------------------ queries
     def score(self, p: int) -> int:
@@ -171,6 +178,7 @@ class Deal:
     def step(self, a: int) -> None:
         assert not self.done, "deal is over"
         p = self.to_move
+        self.history.append((p, a))
         if a == EXCHANGE:
             assert self.can_exchange()
             jack = self.trump * 5 + JACK
@@ -180,6 +188,7 @@ class Deal:
             self.known[p].add(old)
             self.known_why[p][old] = "turn-up"
             self.trump_card = jack
+            self.exchanges.append((len(self.history) - 1, p, jack, old))
             self.log.append({"type": "exchange", "player": p, "card": old})
             return
         if a == CLOSE:
@@ -262,6 +271,11 @@ class Deal:
         d.end_reason = self.end_reason
         d.log = []
         d.last_trick = self.last_trick
+        d.history = list(self.history)
+        d.initial_hands = self.initial_hands
+        d.initial_turnup = self.initial_turnup
+        d.draw_log = list(self.draw_log)
+        d.exchanges = list(self.exchanges)
         return d
 
     def _resolve_trick(self, lead: int, follow: int) -> None:
@@ -290,11 +304,14 @@ class Deal:
 
     def _draw(self, p: int) -> None:
         if self.stock:
-            self.hands[p].append(self.stock.pop())
+            c = self.stock.pop()
+            self.hands[p].append(c)
+            self.draw_log.append((len(self.history) - 1, p, c, False))
         else:
             c = self.trump_card
             self.trump_card = None
             self.hands[p].append(c)
+            self.draw_log.append((len(self.history) - 1, p, c, True))
             self.known[p].add(c)  # everybody saw the turn-up
             self.known_why[p][c] = "turn-up"
 

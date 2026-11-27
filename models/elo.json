@@ -3,280 +3,293 @@
  "players": [
   {
    "name": "Random",
-   "elo": 1000.0,
    "iteration": null,
-   "file": null
+   "file": null,
+   "elo": 1000.0
   },
   {
    "name": "Heuristic",
-   "elo": 1720.8,
    "iteration": null,
-   "file": null
+   "file": null,
+   "elo": 1719.1
   },
   {
    "name": "AI-0000",
-   "elo": 947.6,
    "iteration": 0,
-   "file": "ckpt_0000.npz"
+   "file": "ckpt_0000.npz",
+   "elo": 947.4
   },
   {
    "name": "AI-0100",
-   "elo": 1780.5,
    "iteration": 100,
-   "file": "ckpt_0100.npz"
+   "file": "ckpt_0100.npz",
+   "elo": 1778.9
   },
   {
    "name": "AI-0200",
-   "elo": 1830.9,
    "iteration": 200,
-   "file": "ckpt_0200.npz"
+   "file": "ckpt_0200.npz",
+   "elo": 1829.3
   },
   {
    "name": "AI-0300",
-   "elo": 1890.6,
    "iteration": 300,
-   "file": "ckpt_0300.npz"
+   "file": "ckpt_0300.npz",
+   "elo": 1889.0
   },
   {
    "name": "AI-0400",
-   "elo": 1916.8,
    "iteration": 400,
-   "file": "ckpt_0400.npz"
+   "file": "ckpt_0400.npz",
+   "elo": 1915.1
   },
   {
    "name": "AI-0500",
-   "elo": 1923.2,
    "iteration": 500,
-   "file": "ckpt_0500.npz"
+   "file": "ckpt_0500.npz",
+   "elo": 1921.5
   },
   {
    "name": "AI-0600",
-   "elo": 1947.2,
    "iteration": 600,
-   "file": "ckpt_0600.npz"
+   "file": "ckpt_0600.npz",
+   "elo": 1945.5
   },
   {
    "name": "AI-0700",
-   "elo": 1947.5,
    "iteration": 700,
-   "file": "ckpt_0700.npz"
+   "file": "ckpt_0700.npz",
+   "elo": 1945.8
   },
   {
    "name": "AI-0800",
-   "elo": 1965.8,
    "iteration": 800,
-   "file": "ckpt_0800.npz"
+   "file": "ckpt_0800.npz",
+   "elo": 1964.1
   },
   {
    "name": "AI-0900",
-   "elo": 1978.7,
    "iteration": 900,
-   "file": "ckpt_0900.npz"
+   "file": "ckpt_0900.npz",
+   "elo": 1977.1
   },
   {
    "name": "AI-1000",
-   "elo": 1979.7,
    "iteration": 1000,
-   "file": "ckpt_1000.npz"
+   "file": "ckpt_1000.npz",
+   "elo": 1977.9
   },
   {
    "name": "AI-1100",
-   "elo": 1980.8,
    "iteration": 1100,
-   "file": "ckpt_1100.npz"
+   "file": "ckpt_1100.npz",
+   "elo": 1979.1
   },
   {
    "name": "AI-1200",
-   "elo": 1986.0,
    "iteration": 1200,
-   "file": "ckpt_1200.npz"
+   "file": "ckpt_1200.npz",
+   "elo": 1984.3
   },
   {
    "name": "AI-1300",
-   "elo": 1999.3,
    "iteration": 1300,
-   "file": "ckpt_1300.npz"
+   "file": "ckpt_1300.npz",
+   "elo": 1997.6
   },
   {
    "name": "AI-1400",
-   "elo": 2015.3,
    "iteration": 1400,
-   "file": "ckpt_1400.npz"
+   "file": "ckpt_1400.npz",
+   "elo": 2013.5
   },
   {
    "name": "AI-1500",
-   "elo": 2013.3,
    "iteration": 1500,
-   "file": "ckpt_1500.npz"
+   "file": "ckpt_1500.npz",
+   "elo": 2011.7
   },
   {
    "name": "AI-1600",
-   "elo": 2003.4,
    "iteration": 1600,
-   "file": "ckpt_1600.npz"
+   "file": "ckpt_1600.npz",
+   "elo": 2001.6
   },
   {
    "name": "AI-1700",
-   "elo": 2020.1,
    "iteration": 1700,
-   "file": "ckpt_1700.npz"
+   "file": "ckpt_1700.npz",
+   "elo": 2018.5
   },
   {
    "name": "AI-1800",
-   "elo": 2025.1,
    "iteration": 1800,
-   "file": "ckpt_1800.npz"
+   "file": "ckpt_1800.npz",
+   "elo": 2023.3
   },
   {
    "name": "AI-1900",
-   "elo": 2013.1,
    "iteration": 1900,
-   "file": "ckpt_1900.npz"
+   "file": "ckpt_1900.npz",
+   "elo": 2011.8
   },
   {
    "name": "AI-2000",
-   "elo": 2017.5,
    "iteration": 2000,
-   "file": "ckpt_2000.npz"
+   "file": "ckpt_2000.npz",
+   "elo": 2015.6
   },
   {
    "name": "AI-2100",
-   "elo": 2012.1,
    "iteration": 2100,
-   "file": "ckpt_2100.npz"
+   "file": "ckpt_2100.npz",
+   "elo": 2010.4
   },
   {
    "name": "AI-2200",
-   "elo": 2033.8,
    "iteration": 2200,
-   "file": "ckpt_2200.npz"
+   "file": "ckpt_2200.npz",
+   "elo": 2031.2
   },
   {
    "name": "AI-2300",
-   "elo": 2022.1,
    "iteration": 2300,
-   "file": "ckpt_2300.npz"
+   "file": "ckpt_2300.npz",
+   "elo": 2020.7
   },
   {
    "name": "AI-2400",
-   "elo": 2026.5,
    "iteration": 2400,
-   "file": "ckpt_2400.npz"
+   "file": "ckpt_2400.npz",
+   "elo": 2024.5
   },
   {
    "name": "AI-2500",
-   "elo": 2025.7,
    "iteration": 2500,
-   "file": "ckpt_2500.npz"
+   "file": "ckpt_2500.npz",
+   "elo": 2024.4
   },
   {
    "name": "AI-2600",
-   "elo": 2040.8,
    "iteration": 2600,
-   "file": "ckpt_2600.npz"
+   "file": "ckpt_2600.npz",
+   "elo": 2038.8
   },
   {
    "name": "AI-2700",
-   "elo": 2037.9,
    "iteration": 2700,
-   "file": "ckpt_2700.npz"
+   "file": "ckpt_2700.npz",
+   "elo": 2038.9
   },
   {
    "name": "AI-2800",
-   "elo": 2031.5,
    "iteration": 2800,
-   "file": "ckpt_2800.npz"
+   "file": "ckpt_2800.npz",
+   "elo": 2028.8
   },
   {
    "name": "AI-2900",
-   "elo": 2030.1,
    "iteration": 2900,
-   "file": "ckpt_2900.npz"
+   "file": "ckpt_2900.npz",
+   "elo": 2028.6
   },
   {
    "name": "AI-3000",
-   "elo": 2034.8,
    "iteration": 3000,
-   "file": "ckpt_3000.npz"
+   "file": "ckpt_3000.npz",
+   "elo": 2026.6
+  },
+  {
+   "name": "AI-v2",
+   "iteration": null,
+   "file": "net_v2.npz",
+   "elo": 2068.5
+  },
+  {
+   "name": "AI-v2+Search",
+   "iteration": null,
+   "file": "net_v2.npz",
+   "search": 128,
+   "elo": 2147.4
   },
   {
    "name": "AI-2700+Search",
-   "elo": 2134.2,
    "iteration": null,
    "file": "ckpt_2700.npz",
-   "search": 128
+   "search": 128,
+   "elo": 2135.7
   },
   {
    "name": "Early-0005",
-   "elo": 1328.4,
    "file": "early/ckpt_0005.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1327.4
   },
   {
    "name": "Early-0010",
-   "elo": 1423.7,
    "file": "early/ckpt_0010.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1422.5
   },
   {
    "name": "Early-0015",
-   "elo": 1456.7,
    "file": "early/ckpt_0015.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1455.3
   },
   {
    "name": "Early-0020",
-   "elo": 1511.4,
    "file": "early/ckpt_0020.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1510.0
   },
   {
    "name": "Early-0025",
-   "elo": 1555.9,
    "file": "early/ckpt_0025.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1554.4
   },
   {
    "name": "Early-0030",
-   "elo": 1592.6,
    "file": "early/ckpt_0030.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1591.1
   },
   {
    "name": "Early-0035",
-   "elo": 1623.3,
    "file": "early/ckpt_0035.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1621.7
   },
   {
    "name": "Early-0040",
-   "elo": 1630.7,
    "file": "early/ckpt_0040.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1629.2
   },
   {
    "name": "Early-0045",
-   "elo": 1675.6,
    "file": "early/ckpt_0045.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1674.0
   },
   {
    "name": "Early-0050",
-   "elo": 1684.3,
    "file": "early/ckpt_0050.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1682.7
   },
   {
    "name": "Early-0055",
-   "elo": 1715.2,
    "file": "early/ckpt_0055.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1713.6
   },
   {
    "name": "Early-0060",
-   "elo": 1737.3,
    "file": "early/ckpt_0060.npz",
-   "iteration": null
+   "iteration": null,
+   "elo": 1735.7
   }
  ],
  "results": [
@@ -1313,6 +1326,84 @@
    "wins_b": 104
   },
   {
+   "a": "AI-v2",
+   "b": "Random",
+   "wins_a": 199,
+   "wins_b": 1
+  },
+  {
+   "a": "AI-v2",
+   "b": "Heuristic",
+   "wins_a": 179,
+   "wins_b": 21
+  },
+  {
+   "a": "AI-v2",
+   "b": "AI-2700",
+   "wins_a": 104,
+   "wins_b": 96
+  },
+  {
+   "a": "AI-v2",
+   "b": "AI-2800",
+   "wins_a": 112,
+   "wins_b": 88
+  },
+  {
+   "a": "AI-v2",
+   "b": "AI-2900",
+   "wins_a": 110,
+   "wins_b": 90
+  },
+  {
+   "a": "AI-v2",
+   "b": "AI-3000",
+   "wins_a": 120,
+   "wins_b": 80
+  },
+  {
+   "a": "AI-v2+Search",
+   "b": "AI-v2",
+   "wins_a": 126,
+   "wins_b": 74
+  },
+  {
+   "a": "AI-v2+Search",
+   "b": "AI-2700",
+   "wins_a": 130,
+   "wins_b": 70
+  },
+  {
+   "a": "AI-v2+Search",
+   "b": "Heuristic",
+   "wins_a": 183,
+   "wins_b": 17
+  },
+  {
+   "a": "AI-2700+Search",
+   "b": "AI-2700",
+   "wins_a": 131,
+   "wins_b": 69
+  },
+  {
+   "a": "AI-2700+Search",
+   "b": "AI-2600",
+   "wins_a": 124,
+   "wins_b": 76
+  },
+  {
+   "a": "AI-2700+Search",
+   "b": "Heuristic",
+   "wins_a": 182,
+   "wins_b": 18
+  },
+  {
+   "a": "AI-v2+Search",
+   "b": "AI-2700+Search",
+   "wins_a": 102,
+   "wins_b": 98
+  },
+  {
    "a": "Early-0005",
    "b": "Random",
    "wins_a": 180,
@@ -1527,24 +1618,6 @@
    "b": "AI-0100",
    "wins_a": 87,
    "wins_b": 113
-  },
-  {
-   "a": "AI-2700+Search",
-   "b": "AI-2700",
-   "wins_a": 131,
-   "wins_b": 69
-  },
-  {
-   "a": "AI-2700+Search",
-   "b": "AI-2600",
-   "wins_a": 124,
-   "wins_b": 76
-  },
-  {
-   "a": "AI-2700+Search",
-   "b": "Heuristic",
-   "wins_a": 182,
-   "wins_b": 18
   }
  ]
 }

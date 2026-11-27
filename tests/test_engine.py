@@ -221,3 +221,30 @@ def test_sampled_worlds_are_consistent():
             if d.talon_size() == 0:
                 assert sorted(w.hands[1 - p]) == sorted(d.hands[1 - p])
             d.step(rng.choice(d.legal_actions()))
+
+
+def test_sample_past_replays_to_current_state():
+    from schnapsen.inference import sample_past
+    from schnapsen.search import sample_world
+    rng = random.Random(8)
+    checked = 0
+    for i in range(400):
+        d = Deal(random.Random(i), i % 2)
+        while not d.done:
+            p = d.to_move
+            w = sample_world(d, p, rng)
+            deck = sample_past(d, p, w, rng)
+            assert deck is not None
+            r = Deal(rng, d.forehand, deck=deck)
+            for q, a in d.history:
+                r.step(a)
+            assert sorted(r.hands[1 - p]) == sorted(w.hands[1 - p])
+            assert sorted(r.hands[p]) == sorted(d.hands[p])
+            assert r.stock == w.stock and r.trump_card == d.trump_card
+            checked += 1
+            acts = d.legal_actions()
+            if CLOSE in acts and rng.random() < 0.1:
+                d.step(CLOSE)
+            else:
+                d.step(rng.choice([a for a in acts if a != CLOSE]))
+    assert checked > 1000

@@ -36,9 +36,10 @@ OUT = os.path.join(ROOT, "models", "expert")
 def _agent(spec, seed):
     kind, path, worlds = spec[:3]
     objective = spec[3] if len(spec) > 3 else "points"
+    inference = spec[4] if len(spec) > 4 else 0
     net = PolicyValueNet.load(path)
     if kind == "search":
-        return SearchBot(net, worlds=worlds, seed=seed, objective=objective)
+        return SearchBot(net, worlds=worlds, seed=seed, objective=objective, inference=inference)
     return NetBot(net)
 
 

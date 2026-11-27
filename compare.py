@@ -1,7 +1,7 @@
 """Head-to-head comparison of two agents in parallel duplicate Bummerls.
 
 Usage:  .venv/bin/python compare.py search:models/expert/round_08.npz:128 search:models/ckpt_2700.npz:128 --pairs 360
-Agent spec: net:<path>  or  search:<path>:<worlds>[:points|bummerl]
+Agent spec: net:<path>  or  search:<path>:<worlds>[:points|bummerl[:inference factor]]
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def spec(s: str):
     parts = s.split(":")
     if parts[0] == "search":
         return ("search", parts[1], int(parts[2]) if len(parts) > 2 else 128,
-                parts[3] if len(parts) > 3 else "points")
+                parts[3] if len(parts) > 3 else "points", int(parts[4]) if len(parts) > 4 else 0)
     return ("net", parts[1], 0)
 
 

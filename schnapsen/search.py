@@ -17,6 +17,7 @@ import numpy as np
 from .encode import encode, legal_mask
 from .engine import N_CARDS, Deal, MELD, value, suit
 from .match_value import deal_utility
+from .inference import resample, world_weights
 from .net import PolicyValueNet
 
 
@@ -107,11 +108,12 @@ class SearchBot:
     """Network + lookahead. `worlds` = sampled deals per decision."""
 
     def __init__(self, net: PolicyValueNet, name: str = "Search", worlds: int = 32, seed: int = 0,
-                 exact_endgame: bool = True, objective: str = "points"):
+                 exact_endgame: bool = True, objective: str = "points", inference: int = 0):
         """objective: "points" maximises expected game points per deal;
         "bummerl" maximises the probability of winning the Bummerl (match score aware)."""
         self.net = net
         self.objective = objective
+        self.inference = inference  # >0: draw inference*worlds candidates, weight by opponent's play
         self.name = name
         self.worlds = worlds
         self.rng = random.Random(seed)
@@ -141,8 +143,7 @@ class SearchBot:
                     "method": "exact – all cards known", "objective": self.objective}
         n = worlds or self.worlds
         sims = []
-        for _ in range(n):
-            w = sample_world(d, p, self.rng)
+        for w in self._worlds(d, p, rem, n):
             for a in acts:
                 c = w.clone(); c.step(a)
                 sims.append((c, rem))
@@ -154,6 +155,13 @@ class SearchBot:
         best = {a: float(share[i]) for i, a in enumerate(acts)}
         return {"policy": policy, "values": values, "best_share": best,
                 "method": f"{n} sampled deals", "objective": self.objective}
+
+    def _worlds(self, d: Deal, p: int, rem, n: int) -> list[Deal]:
+        if self.inference <= 0:
+            return [sample_world(d, p, self.rng) for _ in range(n)]
+        cands = [sample_world(d, p, self.rng) for _ in range(n * self.inference)]
+        w = world_weights(self.net, d, p, cands, rem, self.rng)
+        return resample(cands, w, n, self.rng)
 
     def _util(self, p, rem, forehand):
         """Scoring function for finished deals from p's view, and its bounds."""
@@ -195,8 +203,7 @@ class SearchBot:
                         break
                 out[k] = best[1]
                 continue
-            for _ in range(self.worlds):
-                w = sample_world(d, p, self.rng)
+            for w in self._worlds(d, p, rem, self.worlds):
                 for a in acts:
                     c = w.clone(); c.step(a)
                     sims.append((c, rem))

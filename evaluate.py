@@ -26,10 +26,13 @@ def main():
     ap.add_argument("--pairs", type=int, default=100, help="duplicate Bummerl pairs per pairing")
     ap.add_argument("--search-worlds", type=int, default=128, help="0 disables the search AI")
     ap.add_argument("--fresh", action="store_true", help="ignore cached results")
+    ap.add_argument("--extra", action="append", default=[], metavar="NAME=PATH",
+                    help="extra network to rate, path relative to models/ (repeatable)")
     args = ap.parse_args()
 
     old = {}
     early_players, early_results = [], []  # rated by levels.py; carried over unchanged
+    prev_search = []  # earlier search players, kept as rated opponents
     if os.path.exists(ELO_PATH) and not args.fresh:
         with open(ELO_PATH) as f:
             prev = json.load(f)
@@ -37,6 +40,7 @@ def main():
         early_players = [p for p in prev["players"] if p["name"].startswith("Early-")]
         early_results = [(r["a"], r["b"], r["wins_a"], r["wins_b"]) for r in prev["results"]
                          if r["a"].startswith("Early-") or r["b"].startswith("Early-")]
+        prev_search = [p for p in prev["players"] if p.get("search")]
 
     ckpts = sorted(f for f in os.listdir(MODELS) if f.startswith("ckpt_") and f.endswith(".npz"))
     agents = {"Random": RandomBot(1), "Heuristic": HeuristicBot()}
@@ -56,6 +60,13 @@ def main():
         for back in (1, 2, 4, 8):
             if i - back >= 0:
                 pairings.append((name, order[i - back]))
+    extras = []
+    for e in args.extra:
+        name, path = e.split("=", 1)
+        agents[name] = NetBot(PolicyValueNet.load(os.path.join(MODELS, path)), name, greedy=True)
+        meta[name] = {"iteration": None, "file": path}
+        extras.append(name)
+        pairings += [(name, "Random"), (name, "Heuristic")] + [(name, o) for o in order[-4:]]
 
     def run(pairs):
         res = []
@@ -76,12 +87,21 @@ def main():
     ratings = fit(names, results, anchor="Random", anchor_elo=1000)
 
     if args.search_worlds > 0:
-        top = sorted(order, key=lambda n: -ratings[n])[:2]
+        top = sorted(order + extras, key=lambda n: -ratings[n])[:2]
         best = top[0]
         sname = f"{best}+Search"
         agents[sname] = SearchBot(agents[best].net, sname, worlds=args.search_worlds, seed=3)
         meta[sname] = {"iteration": None, "file": meta[best]["file"], "search": args.search_worlds}
-        results += run([(sname, best), (sname, top[1]), (sname, "Heuristic")])
+        new_pairs = [(sname, best), (sname, top[1]), (sname, "Heuristic")]
+        for ps in prev_search:
+            if ps["name"] == sname:
+                continue
+            agents[ps["name"]] = SearchBot(PolicyValueNet.load(os.path.join(MODELS, ps["file"])),
+                                           ps["name"], worlds=ps["search"], seed=4)
+            meta[ps["name"]] = {k: v for k, v in ps.items() if k not in ("name", "elo")}
+            new_pairs += [(a, b) for (a, b) in old if ps["name"] in (a, b) and a in agents and b in agents]
+            new_pairs.append((sname, ps["name"]))  # head-to-head between search generations
+        results += run(list(dict.fromkeys(new_pairs)))
         names = list(agents) + [p["name"] for p in early_players]
         ratings = fit(names, results, anchor="Random", anchor_elo=1000)
 
