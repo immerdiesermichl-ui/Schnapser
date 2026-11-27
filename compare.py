@@ -1,7 +1,7 @@
 """Head-to-head comparison of two agents in parallel duplicate Bummerls.
 
 Usage:  .venv/bin/python compare.py search:models/expert/round_08.npz:128 search:models/ckpt_2700.npz:128 --pairs 360
-Agent spec: net:<path>  or  search:<path>:<worlds>
+Agent spec: net:<path>  or  search:<path>:<worlds>[:points|bummerl]
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ from expert_iter import parallel_match  # noqa: E402
 def spec(s: str):
     parts = s.split(":")
     if parts[0] == "search":
-        return ("search", parts[1], int(parts[2]) if len(parts) > 2 else 128)
+        return ("search", parts[1], int(parts[2]) if len(parts) > 2 else 128,
+                parts[3] if len(parts) > 3 else "points")
     return ("net", parts[1], 0)
 
 

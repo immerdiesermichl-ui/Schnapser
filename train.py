@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--out", default=MODELS, help="directory for checkpoints and log")
+    ap.add_argument("--init", default=None, help="start from these weights instead of random")
+    ap.add_argument("--reward", default="points", choices=["points", "bummerl"])
     args = ap.parse_args()
     MODELS = args.out
 
@@ -46,7 +48,7 @@ def main():
         start = int(ckpts[-1][5:9])
         print(f"resuming from {ckpts[-1]}")
     else:
-        net = PolicyValueNet(hidden=args.hidden, seed=args.seed)
+        net = PolicyValueNet.load(args.init) if args.init else PolicyValueNet(hidden=args.hidden, seed=args.seed)
         start = 0
         net.save(os.path.join(MODELS, "ckpt_0000.npz"))  # untrained baseline for the Elo curve
     learner = NetBot(net, "learner", greedy=False, seed=args.seed)
@@ -66,7 +68,7 @@ def main():
         else:
             opp, opp_name = heuristic, "heuristic"
         wa, wb, traj, stats = play_bummerls(learner, opp, args.pairs, seed=it * 100_000 + args.seed * 7,
-                                            learner=learner)
+                                            learner=learner, reward=args.reward)
         x = np.stack(traj.obs); m = np.stack(traj.mask)
         a = np.array(traj.action); old = np.array(traj.prob, dtype=np.float32)
         ret = np.array(traj.reward, dtype=np.float32)

@@ -16,6 +16,7 @@ import numpy as np
 
 from .encode import encode, legal_mask
 from .engine import N_CARDS, Deal, MELD, value, suit
+from .match_value import deal_utility
 from .net import PolicyValueNet
 
 
@@ -53,29 +54,34 @@ def _order(d: Deal, acts):
     return sorted(acts, key=lambda a: -(value(a % 20) + (30 if MELD <= a < 40 else 0)))
 
 
-def minimax(d: Deal, p: int, alpha: float = -4, beta: float = 4) -> int:
+def minimax(d: Deal, p: int, alpha: float = -4, beta: float = 4, util=None,
+            lo: float = -3, hi: float = 3) -> float:
+    """Exact value of a perfect-information position for player p.
+
+    `util(d)` scores a finished deal (default: signed game points); lo/hi are its bounds.
+    """
     if d.done:
-        return outcome(d, p)
+        return outcome(d, p) if util is None else util(d)
     acts = _order(d, d.legal_actions())
     if d.to_move == p:
-        best = -4
+        best = -1e9
         for a in acts:
             c = d.clone(); c.step(a)
-            v = minimax(c, p, alpha, beta)
+            v = minimax(c, p, alpha, beta, util, lo, hi)
             if v > best:
                 best = v
             alpha = max(alpha, v)
-            if alpha >= beta or best == 3:
+            if alpha >= beta or best >= hi:
                 break
         return best
-    best = 4
+    best = 1e9
     for a in acts:
         c = d.clone(); c.step(a)
-        v = minimax(c, p, alpha, beta)
+        v = minimax(c, p, alpha, beta, util, lo, hi)
         if v < best:
             best = v
         beta = min(beta, v)
-        if alpha >= beta or best == -3:
+        if alpha >= beta or best <= lo:
             break
     return best
 
@@ -101,8 +107,11 @@ class SearchBot:
     """Network + lookahead. `worlds` = sampled deals per decision."""
 
     def __init__(self, net: PolicyValueNet, name: str = "Search", worlds: int = 32, seed: int = 0,
-                 exact_endgame: bool = True):
+                 exact_endgame: bool = True, objective: str = "points"):
+        """objective: "points" maximises expected game points per deal;
+        "bummerl" maximises the probability of winning the Bummerl (match score aware)."""
         self.net = net
+        self.objective = objective
         self.name = name
         self.worlds = worlds
         self.rng = random.Random(seed)
@@ -119,16 +128,17 @@ class SearchBot:
         prior = self._prior(d, p, rem)
         policy = {a: float(prior[a]) for a in acts}
         values: dict[int, float] = {}
+        util, lo, hi = self._util(p, rem, d.forehand)
         if d.talon_size() == 0:
             w = sample_world(d, p, self.rng)
             for a in acts:
                 c = w.clone(); c.step(a)
-                values[a] = float(minimax(c, p))
+                values[a] = float(minimax(c, p, -1e9, 1e9, util, lo, hi))
             top = max(values.values())
             winners = [a for a in acts if values[a] == top]
             best = {a: (1 / len(winners) if a in winners else 0.0) for a in acts}
             return {"policy": policy, "values": values, "best_share": best,
-                    "method": "exact – all cards known"}
+                    "method": "exact – all cards known", "objective": self.objective}
         n = worlds or self.worlds
         sims = []
         for _ in range(n):
@@ -137,13 +147,24 @@ class SearchBot:
                 c = w.clone(); c.step(a)
                 sims.append((c, rem))
         rollout(self.net, sims)
-        res = np.array([outcome(s, p) for s, _ in sims], dtype=float).reshape(n, len(acts))
+        res = np.array([util(s) for s, _ in sims], dtype=float).reshape(n, len(acts))
         is_best = res == res.max(axis=1, keepdims=True)
         share = (is_best / is_best.sum(axis=1, keepdims=True)).mean(axis=0)
         values = {a: float(res[:, i].mean()) for i, a in enumerate(acts)}
         best = {a: float(share[i]) for i, a in enumerate(acts)}
         return {"policy": policy, "values": values, "best_share": best,
-                "method": f"{n} sampled deals"}
+                "method": f"{n} sampled deals", "objective": self.objective}
+
+    def _util(self, p, rem, forehand):
+        """Scoring function for finished deals from p's view, and its bounds."""
+        if self.objective == "points":
+            return (lambda d: outcome(d, p)), -3.0, 3.0
+        rem = list(rem)
+        table = {}
+        for w in (0, 1):
+            for k in (1, 2, 3):
+                table[(w, k)] = deal_utility(w, k, p, rem, forehand)
+        return (lambda d: table[(d.winner, d.game_points)]), min(table.values()), max(table.values())
 
     def _prior(self, d, p, rem):
         probs, _ = self.net.forward(encode(d, p, rem)[None], legal_mask(d)[None])
@@ -151,7 +172,8 @@ class SearchBot:
 
     def act_batch(self, items):
         out: list[int | None] = [None] * len(items)
-        sims, owners = [], []  # owners: (item index, action)
+        sims, owners = [], []  # owners: (item index, action, player)
+        utils = {}
         for k, (d, p, rem) in enumerate(items):
             acts = d.legal_actions()
             if len(acts) == 1:
@@ -160,15 +182,16 @@ class SearchBot:
             if self.exact_endgame and d.talon_size() == 0:
                 w = sample_world(d, p, self.rng)  # the only consistent world
                 prior = self._prior(d, p, rem)
+                util, ulo, uhi = self._util(p, rem, d.forehand)
                 best = None
                 # best net-prior move first; later moves only need to beat it strictly
                 for a in sorted(acts, key=lambda a: -prior[a]):
                     c = w.clone(); c.step(a)
-                    lo = -4 if best is None else best[0]
-                    v = minimax(c, p, lo, 4)
+                    alpha = -1e9 if best is None else best[0]
+                    v = minimax(c, p, alpha, 1e9, util, ulo, uhi)
                     if best is None or v > best[0]:
                         best = (v, a)
-                    if v == 3:
+                    if v >= uhi:
                         break
                 out[k] = best[1]
                 continue
@@ -178,16 +201,18 @@ class SearchBot:
                     c = w.clone(); c.step(a)
                     sims.append((c, rem))
                     owners.append((k, a, p))
+                if k not in utils:
+                    utils[k] = self._util(p, rem, d.forehand)[0]
         if sims:
             rollout(self.net, sims)
             totals: dict[int, dict[int, float]] = {}
             for (k, a, p), (d, _) in zip(owners, sims):
                 totals.setdefault(k, {}).setdefault(a, 0.0)
-                totals[k][a] += outcome(d, p)
+                totals[k][a] += utils[k](d)
             for k, t in totals.items():
                 d, p, rem = items[k]
                 prior = self._prior(d, p, rem)
-                out[k] = max(t, key=lambda a: t[a] + 0.01 * prior[a])
+                out[k] = max(t, key=lambda a: t[a] + 1e-6 * prior[a])  # prior only breaks ties
         if self.record:
             # expose decisions like NetBot does, so play_bummerls can record them
             obs = np.stack([encode(d, p, rem) for d, p, rem in items])

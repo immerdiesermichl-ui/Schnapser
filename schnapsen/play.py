@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .engine import Bummerl
+from .match_value import deal_utility
 
 
 @dataclass
@@ -19,12 +20,13 @@ class Trajectories:
 
 
 def play_bummerls(agent_a, agent_b, n_pairs: int, seed: int, learner=None,
-                  max_deals: int | None = None):
+                  max_deals: int | None = None, reward: str = "points"):
     """Play 2*n_pairs Bummerls; each seed is played twice with seats swapped
     (duplicate format), which removes most of the card luck from comparisons.
 
     Returns (wins_a, wins_b, trajectories or None, deal_stats).
     If `learner` is one of the agents (a NetBot), its decisions are recorded.
+    reward: "points" = signed game points / 3; "bummerl" = 2 * P(win Bummerl after the deal) - 1.
     """
     games, seats = [], []
     for k in range(n_pairs):
@@ -71,7 +73,10 @@ def play_bummerls(agent_a, agent_b, n_pairs: int, seed: int, learner=None,
                 for p in (0, 1):
                     idxs = pending.pop((gi, p), None)
                     if idxs:
-                        r = (d.game_points if d.winner == p else -d.game_points) / 3.0
+                        if reward == "bummerl":
+                            r = 2 * deal_utility(d.winner, d.game_points, p, g.remaining, d.forehand) - 1
+                        else:
+                            r = (d.game_points if d.winner == p else -d.game_points) / 3.0
                         for i in idxs:
                             traj.reward[i] = r
                 g.advance()

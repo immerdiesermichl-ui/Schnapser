@@ -9,3 +9,7 @@ eval.out
 expert.out
 compare.out
 models/expert/
+models/bummerl/
+models/points_ctrl/
+bummerl.out
+points_ctrl.out
