@@ -107,6 +107,8 @@ class SearchBot:
         self.worlds = worlds
         self.rng = random.Random(seed)
         self.exact_endgame = exact_endgame
+        self.record = False
+        self.last = None
 
     def analyze(self, d: Deal, p: int, rem, worlds: int | None = None) -> dict:
         """Evaluate every legal move for player p, using only p's information.
@@ -186,4 +188,11 @@ class SearchBot:
                 d, p, rem = items[k]
                 prior = self._prior(d, p, rem)
                 out[k] = max(t, key=lambda a: t[a] + 0.01 * prior[a])
+        if self.record:
+            # expose decisions like NetBot does, so play_bummerls can record them
+            obs = np.stack([encode(d, p, rem) for d, p, rem in items])
+            mask = np.stack([legal_mask(d) for d, _, _ in items])
+            onehot = np.zeros(mask.shape, dtype=np.float32)
+            onehot[np.arange(len(items)), out] = 1.0
+            self.last = (obs, mask, onehot)
         return out

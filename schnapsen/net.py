@@ -102,6 +102,47 @@ class PolicyValueNet:
             "grad_norm": norm,
         }
 
+    def train_supervised(self, x, mask, target, returns, lr=1e-4, value_coef=0.5):
+        """Imitation step: cross-entropy towards `target` move distributions + value MSE."""
+        probs, value = self.forward(x, mask, cache=True)
+        _, h1, h2, h3, z1, z2, z3, mask, probs, value = self._c
+        n = x.shape[0]
+        dlogits = (probs - target) * mask / n
+        dv = value_coef * 2 * (value - returns) * (1 - value ** 2) / n
+        logp = np.log(np.where(mask, probs, 1.0) + 1e-12)
+        ce = float(-(target * logp).sum(axis=1).mean())
+        acc = float((probs.argmax(1) == target.argmax(1)).mean())
+        self._apply(dlogits, dv, x, h1, h2, h3, z1, z2, z3, lr)
+        return {"cross_entropy": ce, "accuracy": acc,
+                "value_loss": float(((value - returns) ** 2).mean())}
+
+    def _apply(self, dlogits, dv, x, h1, h2, h3, z1, z2, z3, lr):
+        p = self.p
+        g = {}
+        g["Wp"] = h3.T @ dlogits; g["bp"] = dlogits.sum(0)
+        g["Wv"] = h3.T @ dv[:, None]; g["bv"] = np.array([dv.sum()], np.float32)
+        dh3 = dlogits @ p["Wp"].T + dv[:, None] @ p["Wv"].T
+        dz3 = dh3 * (z3 > 0)
+        g["W3"] = h2.T @ dz3; g["b3"] = dz3.sum(0)
+        dh2 = dz3 @ p["W3"].T + dh3
+        dz2 = dh2 * (z2 > 0)
+        g["W2"] = h1.T @ dz2; g["b2"] = dz2.sum(0)
+        dh1 = dz2 @ p["W2"].T
+        dz1 = dh1 * (z1 > 0)
+        g["W1"] = x.T @ dz1; g["b1"] = dz1.sum(0)
+        norm = np.sqrt(sum(float((v ** 2).sum()) for v in g.values()))
+        scale = min(1.0, 1.0 / (norm + 1e-8))
+        self.t += 1
+        b1, b2 = 0.9, 0.999
+        for k in p:
+            gk = g[k].astype(np.float32) * scale
+            self.m[k] = b1 * self.m[k] + (1 - b1) * gk
+            self.v[k] = b2 * self.v[k] + (1 - b2) * gk * gk
+            mh = self.m[k] / (1 - b1 ** self.t)
+            vh = self.v[k] / (1 - b2 ** self.t)
+            p[k] -= (lr * mh / (np.sqrt(vh) + 1e-8)).astype(np.float32)
+        return norm
+
     # ------------------------------------------------------------------- io
     def save(self, path: str) -> None:
         np.savez(path, **self.p)

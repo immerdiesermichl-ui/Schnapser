@@ -6,3 +6,6 @@ train.out
 .pytest_cache/
 .DS_Store
 eval.out
+expert.out
+compare.out
+models/expert/
